@@ -18,11 +18,11 @@ export function createTradeoffPlot(points, geographicNeighbors, embeddingNeighbo
       distance.range([left, right]);
       cosine.range([bottom, top]);
       context.save();
-      context.font = "10px Inter, sans-serif";
+      context.font = "11px Inter, system-ui, sans-serif";
       context.textBaseline = "middle";
       context.textAlign = "right";
-      context.strokeStyle = "#afdad733";
-      context.fillStyle = "#a1b9ba";
+      context.strokeStyle = "#a9b9eb40";
+      context.fillStyle = "#c4cdea";
       for (const tick of cosine.ticks(5)) {
         const y = cosine(tick);
         context.beginPath(); context.moveTo(left, y); context.lineTo(right, y); context.stroke();
@@ -37,8 +37,8 @@ export function createTradeoffPlot(points, geographicNeighbors, embeddingNeighbo
         context.beginPath(); context.moveTo(x, top); context.lineTo(x, bottom); context.stroke();
         context.fillText(tick.toLocaleString(), x, bottom + 14);
       }
-      context.fillStyle = "#dce7e5";
-      context.font = "12px Inter, sans-serif";
+      context.fillStyle = "#eef0ff";
+      context.font = "12px Inter, system-ui, sans-serif";
       context.fillText("Distance from origin (km)", (left + right) / 2, bottom + 37);
       context.textAlign = "left";
       context.fillText("Cosine similarity", left, top - 21);
@@ -46,18 +46,18 @@ export function createTradeoffPlot(points, geographicNeighbors, embeddingNeighbo
       context.setLineDash([4, 4]);
       if (farthest !== undefined) {
         const x = distance(farthest);
-        context.strokeStyle = "#77caff80";
+        context.strokeStyle = "#7dd8ff88";
         context.beginPath(); context.moveTo(x, top); context.lineTo(x, bottom); context.stroke();
       }
       if (cutoff !== undefined) {
         const y = cosine(cutoff);
-        context.strokeStyle = "#ffae7880";
+        context.strokeStyle = "#f7aadb88";
         context.beginPath(); context.moveTo(left, y); context.lineTo(right, y); context.stroke();
       }
       context.setLineDash([]);
 
       const hits = [], ranked = [];
-      context.fillStyle = "#89a9ad91";
+      context.fillStyle = "#9eafe891";
       context.beginPath();
       for (const station of stations) {
         const x = distance(station.distance_km), y = cosine(station.similarity);
@@ -73,7 +73,7 @@ export function createTradeoffPlot(points, geographicNeighbors, embeddingNeighbo
         context.beginPath(); context.arc(x, y, active ? 5 : 3.6, 0, 2 * Math.PI);
         context.fillStyle = colorFor(station.station_id);
         context.fill();
-        context.strokeStyle = active ? "#ffffff" : "#10252a";
+        context.strokeStyle = active ? "#ffffff" : "#17213a";
         context.lineWidth = active ? 2 : 1;
         context.stroke();
       }

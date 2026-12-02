@@ -5,6 +5,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 from come_a_little_bit_closer.data.genre_schemas import GenreSelection
+from come_a_little_bit_closer.data.schemas import GeocodingSettings
 from come_a_little_bit_closer.geometry.schemas import Coordinates, GeometrySettings
 from come_a_little_bit_closer.projection.schemas import (
     EmbeddingProjection,
@@ -20,6 +21,7 @@ class WebSettings(BaseSettings):
     database: DatabaseSettings = Field(default_factory=DatabaseSettings)
     embedding_directory: Path = Path("data/processed/embeddings")
     query_device: str = "cpu"
+    geocoding: GeocodingSettings = Field(default_factory=GeocodingSettings)
     use_hnsw: bool = True
     refresh_catalog: bool = True
     genre_vocabulary_path: Path = Path("data/musicbrainz-genres.json")

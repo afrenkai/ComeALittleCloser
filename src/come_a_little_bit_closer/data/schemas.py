@@ -27,6 +27,24 @@ class Station(BaseModel):
     coordinates: Coordinates
 
 
+class GeocodingSettings(BaseModel):
+    url: str = "https://geocoding-api.open-meteo.com/v1/search"
+    timeout_seconds: float = Field(default=10, gt=0)
+
+
+class CityLocation(BaseModel):
+    id: int
+    name: str
+    country: str = ""
+    admin1: str = ""
+    latitude: float = Field(ge=-90, le=90)
+    longitude: float = Field(ge=-180, le=180)
+
+
+class CitySearchResponse(BaseModel):
+    results: list[CityLocation] = Field(default_factory=list)
+
+
 class DataSummary(BaseModel):
     source_records: int = Field(ge=0)
     valid_coordinate_records: int = Field(ge=0)

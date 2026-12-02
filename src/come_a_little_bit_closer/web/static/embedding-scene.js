@@ -36,17 +36,17 @@ function naturalEarthTexture(countries) {
   const projection = d3.geoEquirectangular().scale(atlas.width / (2 * Math.PI))
     .translate([atlas.width / 2, atlas.height / 2]);
   const path = d3.geoPath(projection, context);
-  context.fillStyle = "#275878";
+  context.fillStyle = "#2d4776";
   context.fillRect(0, 0, atlas.width, atlas.height);
   context.beginPath();
   path(d3.geoGraticule10());
-  context.strokeStyle = "#557b92";
+  context.strokeStyle = "#627aa8";
   context.stroke();
   context.beginPath();
   path(countries);
-  context.fillStyle = "#52694f";
+  context.fillStyle = "#697e9f";
   context.fill();
-  context.strokeStyle = "#93a385";
+  context.strokeStyle = "#a9b6d8";
   context.stroke();
   const texture = new CanvasTexture(atlas);
   texture.colorSpace = SRGBColorSpace;
@@ -82,7 +82,7 @@ export function createEmbeddingScene(stage, points, clusterColor, pointPosition,
   const scene = new Scene();
   const cloud = new Group();
   scene.add(cloud);
-  const grid = new GridHelper(2.4, 12, 0x5b807b, 0x253e42);
+  const grid = new GridHelper(2.4, 12, 0x8c9ad1, 0x38476d);
   grid.position.y = -1;
   grid.material.transparent = true;
   cloud.add(grid);
