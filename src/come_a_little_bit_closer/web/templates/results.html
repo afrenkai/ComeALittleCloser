@@ -6,7 +6,7 @@
 <div class="comparison grid gap-3 lg:h-full lg:min-h-0 {% if result %}lg:grid-cols-[minmax(0,1fr)_21rem] xl:grid-cols-[minmax(0,1fr)_24rem]{% endif %}" data-comparison>
   <script type="application/json" data-map-data>{{ result|tojson }}</script>
   <div class="visual-stage dark relative h-[min(58dvh,35rem)] min-h-80 min-w-0 overflow-hidden rounded-xl border bg-background text-foreground shadow-sm lg:h-full lg:min-h-0" data-map-stage>
-    <canvas class="world-map absolute inset-0 block size-full touch-none outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset" role="img" aria-label="Interactive orthographic globe. Drag to rotate. Click the visible hemisphere to set the origin." tabindex="0" data-world-map></canvas>
+    <canvas class="world-map absolute inset-0 block size-full touch-none outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset" role="img" aria-label="Interactive orthographic globe. Drag to rotate. Set the origin with City of Origin." tabindex="0" data-world-map></canvas>
     <div class="pointer-events-none absolute inset-x-2 top-2 z-5 flex flex-col items-start gap-2 sm:inset-x-3 sm:top-3">
       <div class="flex w-full flex-wrap items-start justify-between gap-2">
         <div class="pointer-events-auto inline-flex gap-0.5 rounded-lg border bg-card/90 p-0.5 shadow-sm backdrop-blur-sm" role="group" aria-label="Visualization view">
@@ -52,13 +52,20 @@
       </div>
     </div>
     <div class="pointer-events-none absolute z-4 max-w-56 rounded-lg border bg-popover px-3 py-2 text-xs leading-relaxed whitespace-pre-line text-popover-foreground shadow-md" data-map-tooltip role="status" hidden></div>
+    <section class="absolute z-10 w-64 max-w-[calc(100%-1rem)] rounded-lg border bg-popover p-2 text-popover-foreground shadow-lg" data-station-picker role="dialog" aria-labelledby="station-picker-title" hidden>
+      <div class="mb-1 flex items-center justify-between gap-2 pl-2">
+        <h2 id="station-picker-title" class="text-sm font-semibold">Nearby stations</h2>
+        {{ button("×", variant="ghost", size="icon-xs", aria_label="Close station chooser", data_close_picker="") }}
+      </div>
+      <div class="grid max-h-42 gap-1 overflow-y-auto p-1" data-station-choices></div>
+    </section>
     <div class="pointer-events-none absolute inset-0 grid place-items-center text-sm text-muted-foreground" data-map-loading>Loading coastlines…</div>
     <div class="pointer-events-none absolute inset-0 grid content-center justify-items-center gap-2 px-6 text-center" data-projection-empty hidden>
       <strong class="text-lg">Embedding projection unavailable</strong>
       <span class="text-sm text-muted-foreground">Choose a model with an embedding cache to see this view.</span>
     </div>
     {% if not result %}
-    <p class="pointer-events-none absolute bottom-3 left-3 rounded-md border bg-card/90 px-2.5 py-1.5 text-xs text-muted-foreground" data-origin-hint>Click the globe to set an origin</p>
+    <p class="pointer-events-none absolute bottom-3 left-3 rounded-md border bg-card/90 px-2.5 py-1.5 text-xs text-muted-foreground">Choose a city and genre to search</p>
     {% endif %}
   </div>
   {% if result %}
@@ -75,7 +82,7 @@
     <div class="border-t px-4 py-4 lg:max-h-[calc(100dvh-12rem-env(safe-area-inset-bottom))] lg:overflow-y-auto">
       <h2 class="text-base font-semibold tracking-tight">{{ result.model_label }}</h2>
       <p class="mt-1 text-sm text-muted-foreground" role="status">
-        {% if result.genre_selection.source == 'query' %}From query: {{ result.genre }}{% elif result.genre_selection.source == 'filter' %}Station tag: {{ result.genre }}{% else %}All stations · no genre detected{% endif %}
+        {% if result.genre_selection.source == 'query' %}From query: {{ result.genre }}{% elif result.genre_selection.source == 'filter' %}Genre: {{ result.genre }}{% else %}All stations · no genre detected{% endif %}
       </p>
       {% if result.message %}<p class="mt-3 rounded-md border bg-muted px-3 py-2 text-sm text-muted-foreground">{{ result.message }}</p>{% endif %}
       {% if result.is_learned and result.embedded_stations < result.catalog_stations %}

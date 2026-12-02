@@ -5,6 +5,8 @@ import numpy as np
 import pytest
 from fastapi.testclient import TestClient
 
+from come_a_little_bit_closer.data.geocoding import CityGeocoder
+from come_a_little_bit_closer.data.schemas import CityLocation
 from come_a_little_bit_closer.geometry.schemas import EmbeddingMatrix, EmbeddingVector
 from come_a_little_bit_closer.models.artifacts import save_embeddings
 from come_a_little_bit_closer.models.catalog import find_model
@@ -58,6 +60,37 @@ def query_values() -> dict[str, str]:
         "model": "spherical",
         "query": "radio",
     }
+
+
+def test_city_lookup(
+    web_settings: WebSettings, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    def city_matches(geocoder: CityGeocoder, city: str) -> tuple[CityLocation, ...]:
+        if city == "missing":
+            return ()
+        if city == "unavailable":
+            raise OSError("offline")
+        assert city == "Berlin"
+        return (
+            CityLocation(
+                id=2950159,
+                name=city,
+                country="Germany",
+                latitude=52.52437,
+                longitude=13.41053,
+            ),
+        )
+
+    monkeypatch.setattr(CityGeocoder, "search", city_matches)
+    with TestClient(create_app(web_settings)) as client:
+        result = client.get("/api/cities", params={"name": " Berlin "})
+        assert result.status_code == 200
+        assert result.json()[0]["longitude"] == 13.41053
+        assert client.get("/api/cities", params={"name": "missing"}).json() == []
+        assert client.get("/api/cities", params={"name": " "}).status_code == 422
+        assert (
+            client.get("/api/cities", params={"name": "unavailable"}).status_code == 502
+        )
 
 
 def test_api_geographic_control_and_input_boundaries(
@@ -125,7 +158,10 @@ def test_html_fragments_escape_snapshot_data(
         )
         assert page.status_code == fragment.status_code == 200
         assert "hx-get" in page.text
-        assert "query text" in page.text
+        assert "City of Origin" in page.text
+        assert 'id="city-coordinates"' in page.text
+        assert 'id="latitude" name="latitude" type="hidden"' in page.text
+        assert 'hx-trigger="city-search"' in page.text
         assert 'data-slot="input"' in page.text
         assert 'data-theme-toggle=""' in page.text
         assert client.get("/static/ui.css").is_success
@@ -138,6 +174,7 @@ def test_html_fragments_escape_snapshot_data(
         assert "<script>alert(1)</script>" not in fragment.text
         assert "&lt;script&gt;" in fragment.text
         assert "Rank changes" in fragment.text
+        assert "Nearby stations" in fragment.text
         assert "data-blend-play" in fragment.text
         assert "<!DOCTYPE" not in fragment.text.upper()
 
@@ -232,6 +269,31 @@ def learned_cache(
             sentence_transformers_version="fixture",
         ),
     )
+
+
+@pytest.mark.usefixtures("learned_cache")
+def test_embedding_receives_city_genre_prompt(
+    web_settings: WebSettings,
+    query_values: dict[str, str],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    encoded_texts: list[str] = []
+    prompt = (
+        "I am currently in Berlin. " "Give me the nearest radio station playing rock."
+    )
+
+    def encode_genre(encoder: QueryEncoder, text: str) -> EmbeddingVector:
+        encoded_texts.append(text)
+        return np.array([1.0, 0.0, 0.0])
+
+    monkeypatch.setattr(QueryEncoder, "query", encode_genre)
+    with TestClient(create_app(web_settings)) as client:
+        response = client.get(
+            "/api/search",
+            params=query_values | {"model": "qwen3", "genre": "rock", "query": prompt},
+        )
+        assert response.status_code == 200
+        assert encoded_texts == [prompt]
 
 
 @pytest.mark.usefixtures("learned_cache")

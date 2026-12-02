@@ -7,7 +7,10 @@ from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
+from pydantic import ValidationError
 
+from come_a_little_bit_closer.data.geocoding import CityGeocoder
+from come_a_little_bit_closer.data.schemas import CityLocation
 from come_a_little_bit_closer.models.schemas import ModelStatus
 from come_a_little_bit_closer.storage.catalog import initialize_catalog
 from come_a_little_bit_closer.storage.schemas import CatalogStats
@@ -24,6 +27,7 @@ def create_app(settings: WebSettings | None = None) -> FastAPI:
     configuration = settings or WebSettings()
     initialize_catalog(configuration.database, refresh=configuration.refresh_catalog)
     retriever = Retriever(configuration)
+    geocoder = CityGeocoder(configuration.geocoding)
     globe_stations = [
         GlobeStation(
             station_id=station.station_id,
@@ -90,6 +94,21 @@ def create_app(settings: WebSettings | None = None) -> FastAPI:
     @app.get("/api/models", response_model=list[ModelStatus])
     def api_models() -> list[ModelStatus]:
         return retriever.models()
+
+    @app.get("/api/cities", response_model=list[CityLocation])
+    def cities(
+        name: Annotated[str, Query(min_length=2, max_length=200)],
+    ) -> tuple[CityLocation, ...]:
+        city_name = name.strip()
+        if len(city_name) < 2:
+            raise HTTPException(status_code=400, detail="Enter a city name.")
+        try:
+            return geocoder.search(city_name)
+        except (OSError, ValidationError) as error:
+            raise HTTPException(
+                status_code=502,
+                detail="City lookup is unavailable. Please try again.",
+            ) from error
 
     @app.get("/api/stations", response_model=list[GlobeStation])
     def api_stations() -> list[GlobeStation]:

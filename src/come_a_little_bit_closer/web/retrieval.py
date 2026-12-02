@@ -174,10 +174,7 @@ class Retriever:
                 self.encoders[spec.model_id] = encoder
             encoder = self.encoders[spec.model_id]
             vectors = self.corpora[spec.model_id]
-        query_text = (
-            f"{parameters.query}\nOrigin latitude: {parameters.latitude:.5f}\n"
-            f"Origin longitude: {parameters.longitude:.5f}"
-        )
+        query_text = parameters.query.strip()
         return encoder.query(query_text), vectors
 
     def vector_index(

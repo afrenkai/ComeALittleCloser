@@ -19,17 +19,30 @@
 <body class="min-h-dvh lg:flex lg:h-dvh lg:flex-col lg:overflow-hidden">
   {% with active_page = "explorer" %}{% include "header.html" %}{% endwith %}
 
-  <main id="results" class="mx-auto w-full max-w-[1600px] px-3 pt-3 pb-[max(4rem,calc(env(safe-area-inset-bottom)+3.5rem))] md:px-6 lg:min-h-0 lg:flex-1" aria-label="Station neighborhood visualization" aria-live="polite" aria-busy="false">
+  <main id="results" class="mx-auto w-full max-w-[1600px] px-3 pt-3 pb-[max(6.5rem,calc(env(safe-area-inset-bottom)+6rem))] sm:pb-[max(4rem,calc(env(safe-area-inset-bottom)+3.5rem))] md:px-6 lg:min-h-0 lg:flex-1" aria-label="Station neighborhood visualization" aria-live="polite" aria-busy="false">
     {% with result = initial_search %}{% include "results.html" %}{% endwith %}
   </main>
-  <form id="search-form" class="fixed bottom-[max(.75rem,env(safe-area-inset-bottom))] left-1/2 z-20 grid w-[calc(100%-1.5rem)] max-w-[34rem] -translate-x-1/2 grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_auto_auto] items-center gap-1.5 rounded-xl border bg-card/95 p-1.5 shadow-lg backdrop-blur-md" action="/explore" method="get" hx-get="/explore" hx-target="#results" hx-swap="innerHTML" hx-sync="this:replace" hx-indicator="#search-progress">
-    <div class="relative min-w-0">
-      {{ label("query text", for_="query", extra_class="sr-only") }}
-      {% set genre_chip %}<span id="genre-chip-text" class="truncate"></span><span aria-hidden="true">×</span>{% endset %}
-      {{ button(genre_chip, variant="secondary", size="xs", id="genre-chip", aria_label="Clear station tag filter", extra_class="absolute! bottom-full left-0 mb-2 max-w-40 shadow-sm", hidden="hidden") }}
-      {{ input(id="query", name="query", value="", maxlength=500, required=true, placeholder="Query text", extra_class="h-8! bg-background px-2!") }}
+  <form id="search-form" class="fixed bottom-[max(.75rem,env(safe-area-inset-bottom))] left-1/2 z-20 grid w-[calc(100%-1.5rem)] max-w-[39rem] -translate-x-1/2 grid-cols-12 items-center gap-1.5 rounded-xl border bg-card p-1.5 shadow-lg sm:grid-cols-[minmax(0,1.25fr)_minmax(0,.9fr)_minmax(0,1.25fr)_auto_auto]" action="/explore" method="get" hx-get="/explore" hx-trigger="city-search" hx-target="#results" hx-swap="innerHTML" hx-sync="this:replace" hx-indicator="#search-progress">
+    <input id="query" name="query" type="hidden">
+    <input id="latitude" name="latitude" type="hidden">
+    <input id="longitude" name="longitude" type="hidden">
+    <div class="col-span-6 min-w-0 sm:col-span-1">
+      {{ label("City of Origin", for_="city", extra_class="sr-only") }}
+      {{ input(id="city", maxlength=200, minlength=2, required=true, placeholder="City of origin", autocomplete="address-level2", enterkeyhint="search", aria_describedby="city-coordinates", extra_class="h-8! bg-background px-2!") }}
     </div>
-    <div class="min-w-0">
+    <div class="col-span-6 min-w-0 sm:col-span-1">
+      {{ label("Genre", for_="genre", extra_class="sr-only") }}
+      {{ input(id="genre", name="genre", maxlength=100, required=true, placeholder="Genre", enterkeyhint="search", extra_class="h-8! bg-background px-2!") }}
+    </div>
+    <div id="city-location" class="absolute bottom-full left-0 mb-2 w-max max-w-full rounded-lg border bg-popover p-2 text-popover-foreground shadow-md sm:max-w-[23rem]" hidden>
+      <div id="city-matches" class="mb-1.5" hidden>
+        {{ label("City match", for_="city-match", extra_class="sr-only") }}
+        {{ select_open(id="city-match", extra_class="h-8! truncate pl-2!") }}
+        {{ select_close() }}
+      </div>
+      <p id="city-coordinates" class="px-1 text-xs text-muted-foreground" role="status"></p>
+    </div>
+    <div class="col-span-6 min-w-0 sm:col-span-1">
       {{ label("Representation", for_="model", extra_class="sr-only") }}
       {{ select_open(id="model", name="model", required=true, title="Representation", extra_class="h-8! truncate pl-2! pr-6!") }}
         {{ option("", "Model", selected=true, disabled=true) }}
@@ -38,22 +51,17 @@
         {% endfor %}
       {{ select_close() }}
     </div>
-    <details class="advanced-controls sm:relative">
-      <summary title="Origin and filters" aria-label="Origin and filters" class="flex h-8 list-none items-center rounded-md px-1.5 text-xs font-medium outline-none hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50 sm:px-2 [&::-webkit-details-marker]:hidden">Filters</summary>
-      <div class="absolute inset-x-0 bottom-full z-20 mb-2 grid grid-cols-2 gap-3 rounded-xl border bg-popover p-4 text-popover-foreground shadow-lg sm:right-0 sm:left-auto sm:w-88">
-        <h2 class="col-span-2 text-sm font-semibold">Origin and filters</h2>
-        <div class="min-w-0">{{ label("Latitude", for_="latitude", extra_class="mb-2") }}{{ input(type="number", id="latitude", name="latitude", min=-90, max=90, step="any", value="", required=true) }}</div>
-        <div class="min-w-0">{{ label("Longitude", for_="longitude", extra_class="mb-2") }}{{ input(type="number", id="longitude", name="longitude", min=-180, max=180, step="any", value="", required=true) }}</div>
-        <div class="min-w-0">{{ label("Station tag", for_="genre", extra_class="mb-2") }}{{ input(id="genre", name="genre", value="", maxlength=100, placeholder="Detect from query") }}</div>
-        <div class="min-w-0">{{ label("Neighbors", for_="limit", extra_class="mb-2") }}{{ input(type="number", id="limit", name="limit", min=1, max=50, value=10, required=true) }}</div>
-        <p class="col-span-2 text-xs leading-relaxed text-muted-foreground">The explorer detects genres from query text. Use a station tag to disambiguate.</p>
+    <details class="advanced-controls col-span-3 sm:relative sm:col-span-1">
+      <summary title="Neighbor count" class="flex h-8 list-none items-center justify-center rounded-md text-xs font-medium outline-none hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50 sm:px-2 [&::-webkit-details-marker]:hidden">Neighbors</summary>
+      <div class="absolute right-0 bottom-full z-20 mb-2 w-32 rounded-lg border bg-popover p-3 text-popover-foreground shadow-lg sm:mb-3">
+        {{ label("Neighbors", for_="limit", extra_class="mb-2") }}{{ input(type="number", id="limit", name="limit", min=1, max=50, value=10, required=true) }}
       </div>
     </details>
-    {{ button("Explore", type="submit", size="sm", aria_label="Compare neighborhoods", extra_class="px-2! text-xs! sm:px-3!") }}
+    {{ button("Explore", type="submit", size="sm", extra_class="col-span-3 px-2! text-xs! sm:col-span-1 sm:px-3!") }}
     <span id="search-progress" class="htmx-indicator pointer-events-none absolute right-0 bottom-full z-10 mb-2 rounded-md border bg-card px-2 py-1.5 text-xs font-medium shadow-sm" role="status">Comparing…</span>
     <p id="request-error" class="col-span-full rounded-md border border-destructive/30 bg-card px-2 py-1.5 text-xs text-destructive" role="alert" hidden></p>
   </form>
-  <section id="station-player" class="fixed bottom-[max(4rem,calc(env(safe-area-inset-bottom)+3.5rem))] left-3 z-30 w-80 max-w-[calc(100vw-1.5rem)] rounded-xl border bg-card p-3 text-card-foreground shadow-lg md:left-6" aria-label="Station player" hidden>
+  <section id="station-player" class="fixed bottom-[max(6.5rem,calc(env(safe-area-inset-bottom)+6rem))] left-3 z-30 w-80 max-w-[calc(100vw-1.5rem)] rounded-xl border bg-card p-3 text-card-foreground shadow-lg sm:bottom-[max(4rem,calc(env(safe-area-inset-bottom)+3.5rem))] md:left-6" aria-label="Station player" hidden>
     <div class="mb-2 flex items-start gap-1">
       <div class="mr-auto min-w-0">
         <strong id="player-station-name" class="block truncate text-sm"></strong>
