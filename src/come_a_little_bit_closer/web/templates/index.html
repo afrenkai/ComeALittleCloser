@@ -6,10 +6,10 @@
   <meta name="color-scheme" content="dark">
   <meta name="description" content="Explore geographic and embedding neighborhoods of radio stations.">
   <title>Come A Little Bit Closer</title>
-  <link rel="stylesheet" href="/static/explorer.css">
+  <link rel="stylesheet" href="/static/explorer.css?v=station-selection-6">
   <script src="/static/vendor/htmx-2.0.4.min.js" defer></script>
   <script src="/static/vendor/d3-7.9.0.min.js" defer></script>
-  <script src="/static/explorer.js" defer></script>
+  <script src="/static/explorer.js?v=globe-transition-7" defer></script>
 </head>
 <body>
   <header class="app-title">
@@ -19,16 +19,20 @@
   <main id="results" aria-label="Station neighborhood visualization" aria-live="polite" aria-busy="false">
     {% with result = initial_search %}{% include 'results.html' %}{% endwith %}
   </main>
-  <form id="search-form" class="control-bar" action="/explore" method="get" hx-get="/explore" hx-target="#results" hx-swap="innerHTML" hx-sync="this:replace" hx-indicator="#search-progress">
-    <div class="query-field">
-      <div class="query-label-row">
-        <label for="query">query text</label>
-        <button id="genre-chip" class="genre-chip" type="button" aria-label="Clear station tag filter" hidden>
-          <span id="genre-chip-text"></span><span aria-hidden="true">×</span>
-        </button>
-      </div>
-      <input id="query" name="query" type="text" value="" maxlength="500" required placeholder="Enter query text">
+  <form id="search-form" class="control-bar" action="/explore" method="get" hx-get="/explore" hx-trigger="city-search" hx-target="#results" hx-swap="innerHTML" hx-sync="this:replace" hx-indicator="#search-progress">
+    <div class="city-field">
+      <label for="city">City of Origin</label>
+      <input id="city" type="text" value="" minlength="2" maxlength="200" required placeholder="e.g. Berlin, Germany" autocomplete="off" aria-describedby="city-coordinates">
+      <select id="city-match" aria-label="Matching city" hidden></select>
+      <output id="city-coordinates" aria-live="polite"></output>
+      <span class="geocoding-credit"><a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> · <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a></span>
     </div>
+    <label class="genre-field" for="genre"><span>Genre</span>
+      <input id="genre" name="genre" type="text" value="" maxlength="100" required placeholder="e.g. jazz">
+    </label>
+    <input id="query" name="query" type="hidden" value="">
+    <input id="latitude" name="latitude" type="hidden" value="">
+    <input id="longitude" name="longitude" type="hidden" value="">
     <label class="model-field">
       <span>Representation</span>
       <select id="model" name="model" required>
@@ -39,14 +43,9 @@
       </select>
     </label>
     <details class="advanced-controls">
-      <summary title="Origin and filters" aria-label="Origin and filters">⌖</summary>
+      <summary title="Neighbors" aria-label="Neighbors">⌖</summary>
       <div class="advanced-panel">
-        <div class="advanced-heading">Origin & filters</div>
-        <label>Latitude<input id="latitude" name="latitude" type="number" min="-90" max="90" step="any" value="" required></label>
-        <label>Longitude<input id="longitude" name="longitude" type="number" min="-180" max="180" step="any" value="" required></label>
-        <label>Station tag<input id="genre" name="genre" type="text" value="" maxlength="100" placeholder="Detect from query"></label>
         <label>Neighbors<input id="limit" name="limit" type="number" min="1" max="50" value="10" required></label>
-        <p>Genres are matched from query text. Use a station tag to disambiguate. Origin coordinates are appended to learned queries.</p>
       </div>
     </details>
     <button class="submit-button" type="submit" aria-label="Compare neighborhoods">Explore <span aria-hidden="true">↗</span></button>

@@ -1,10 +1,41 @@
 # Globe explorer contract
 
-`GET /` renders `index.html` with `request`, `models`, and `initial_search=null`. It performs no retrieval. Startup query, model, origin, and genre are blank. The full station catalog appears on a presentation-oriented globe with no origin marker, ranking drawer, or embedding projection. A blank-globe click selects an origin; a search is submitted only if all required inputs are valid. The exact query label is `query text`.
+After a search provides projection data, Geography–Embedding controls are
+available in both Globe and Embedding views (when WebGL 2 is available). Play
+from Globe starts at the current globe orientation and zoom, then animates to
+embedding space. Playing back to Geography returns to Globe. The slider also
+works in either view; Trade-offs hides the transition controls.
+
+On the globe, ranked neighbors, the unfiltered embedding top ten, and the active
+analysis station render above dimmed catalog dots with larger outlined markers.
+Ranked markers display their rank and have a 16-pixel selection radius, with
+priority over background dots (6 pixels). Hovering shows the station name and
+both ranks, and highlights its rows and distance bars. Clicking overlapping
+markers opens a keyboard-accessible station chooser with ranked stations first;
+each entry names the station, country, and ranks. Selecting an entry plays that
+station. Escape or the close button dismisses the chooser.
+
+The bottom bar has City of Origin, Genre and Representation inputs. On Explore,
+the browser resolves the city through `GET /api/cities?name=...` (Open-Meteo /
+GeoNames), displays matching places and the selected coordinates, and submits
+the genre as `genre` with hidden latitude/longitude values. The hidden `query`
+is `I am currently in {city}. Give me the nearest radio station playing {genre}.`,
+filled with the trimmed text-box values.
+Users can choose another city match. Empty, failed and stale city lookups do not
+submit a search. City lookups are cached per server process. The popover contains
+only Neighbors. Enter or Explore resolves the city and recenters the globe on its
+coordinates before the model search completes. Typing, changing a city match, or
+changing the model does not submit a search or move the globe. Zoom is preserved.
+Blank globe clicks no longer change the city origin; station
+clicks still play audio. Learned query vectors encode that full sentence (using
+the model's native prompt), without numeric origin coordinates. The coordinate API fields
+remain available for direct API clients.
+
+`GET /` renders `index.html` with `request`, `models`, and `initial_search=null`. It performs no retrieval. Startup city, model, origin, and genre are blank. The full station catalog appears on a presentation-oriented globe with no origin marker, ranking drawer, or embedding projection. A search is submitted only after city resolution and input validation.
 
 `GET /findings` renders three interactive plots from the bundled paper table values in `static/findings-data.json`. View controls switch the recorded split, population group, or pooling. All-city probe ranges span the three seeds. The smallest-fifth plot instead shows a pooled point estimate and a 95% block-bootstrap interval. Opening the page never submits an explorer query or runs inference.
 
-The form sends `latitude`, `longitude`, `genre`, `query`, `model`, and `limit` to `/explore`. `hx-sync="this:replace"` cancels superseded requests. A monotonically increasing request sequence additionally rejects stale swaps and stale errors. Results are replaced atomically. New successful searches open the current rankings drawer. The form, persistent station player, selected view, and globe camera remain outside or survive the replacement. A nonblank genre filter appears as a visible clearable chip.
+The form sends `latitude`, `longitude`, `genre`, `query`, `model`, and `limit` to `/explore`. `hx-sync="this:replace"` cancels superseded requests. A monotonically increasing request sequence additionally rejects stale swaps and stale errors. Results are replaced atomically. New successful searches open the current rankings drawer. The form, persistent station player, selected view, and globe camera remain outside or survive the replacement.
 
 The result contains `origin`, `query`, resolved `genre`, `genre_selection` (genre, source, matching raw tags), model metadata, `eligible_stations`, `overlap_at_k`, `geographic_neighbors`, `embedding_neighbors`, `unfiltered_embedding_neighbors`, `metrics`, `message`, and nullable `projection`. Neighbors contain station metadata, distance, nullable similarity, genre tags, and stream URL. The fields `embedding_ranking` and `unfiltered_embedding_ranking` identify each embedding list's method with `duckdb_hnsw`, `exact_cosine`, or null when unavailable.
 

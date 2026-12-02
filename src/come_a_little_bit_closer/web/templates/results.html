@@ -2,8 +2,13 @@
 <div class="comparison" data-comparison>
   <script type="application/json" data-map-data>{{ result|tojson }}</script>
   <div class="map-stage" data-map-stage>
-    <canvas class="world-map" role="img" aria-label="Interactive orthographic globe. Drag to rotate. Click the visible hemisphere to set the origin. Use plus and minus to zoom." tabindex="0" data-world-map></canvas>
+    <canvas class="world-map" role="img" aria-label="Interactive orthographic globe. Drag to rotate. Set the origin with City of Origin. Use plus and minus to zoom." tabindex="0" data-world-map></canvas>
     <div class="map-tooltip" data-map-tooltip role="status" hidden></div>
+    <section class="station-picker" data-station-picker role="dialog" aria-label="Nearby stations" hidden>
+      <div class="station-picker-heading"><strong>Select a station</strong><button type="button" data-close-picker aria-label="Close station chooser">×</button></div>
+      <p>Ranked stations appear first.</p>
+      <div data-station-choices></div>
+    </section>
     <div class="map-loading" data-map-loading>Loading coastlines…</div>
     <div class="projection-empty" data-projection-empty hidden>
       <strong>Embedding projection unavailable</strong>
@@ -63,7 +68,7 @@
     <div class="drawer-content">
       <div class="drawer-model"><h2>{{ result.model_label }}</h2></div>
       <p class="candidate-scope" role="status">
-        {% if result.genre_selection.source == 'query' %}From query: {{ result.genre }}{% elif result.genre_selection.source == 'filter' %}Station tag: {{ result.genre }}{% else %}All stations · no genre detected{% endif %}
+        {% if result.genre_selection.source == 'query' %}From query: {{ result.genre }}{% elif result.genre_selection.source == 'filter' %}Genre: {{ result.genre }}{% else %}All stations · no genre detected{% endif %}
       </p>
       {% if result.message %}<p class="method-note">{{ result.message }}</p>{% endif %}
       {% if result.is_learned and result.embedded_stations < result.catalog_stations %}

@@ -8,6 +8,30 @@ A radio explorer and research codebase comparing geographic and embedding neighb
 
 ### Start with the globe and coordinate control
 
+The bottom bar accepts **City of Origin**, **Genre**, and **Representation**.
+Enter a city (optionally followed by its country or region) and a music genre,
+then choose a model and click **Explore**. City lookup uses the
+[Open-Meteo geocoding API](https://open-meteo.com/en/docs/geocoding-api), backed by
+GeoNames. Matching cities and the selected latitude/longitude appear below the
+city field; select a different match when a name is ambiguous.
+The globe recenters only after Enter or Explore, once the city resolves.
+Typing or selecting another match does not move the globe. Zoom is preserved.
+Lookups are cached per server process and require network access for new city names. The popover
+contains only **Neighbors**. The learned query is `I am currently in {city}. Give
+me the nearest radio station playing {genre}.`, filled with the text-box values
+and encoded using the selected model's native prompt. City coordinates are used
+for geographic ranking and are not appended to the learned query. Existing
+station caches remain usable.
+
+Ranked stations have larger, numbered markers on the globe and take selection
+priority over background dots. Click a crowded group to choose a station by name
+and rank; hover or focus an entry to highlight it across the globe and rankings.
+
+After a search, the Geography–Embedding slider and Play button are available on
+the Globe too. Press Play there to animate stations from their geographic
+positions into embedding space. Play again to return to the globe, or scrub the
+slider in either view. The transition starts from your current globe camera.
+
 Install Git and uv. The commands fetch Python 3.12 and a live station catalog. The coordinate control runs on a CPU and needs no model weights. [uv installation](https://docs.astral.sh/uv/getting-started/installation/)
 
 ```bash
@@ -19,7 +43,7 @@ uv run --locked --no-group cpu -m come_a_little_bit_closer.data.radio_browser
 uv run --locked --no-group cpu uvicorn come_a_little_bit_closer.web.app:create_app --factory --host 127.0.0.1 --port 8765
 ```
 
-Open the local explorer and enter `nearest rock station`. Choose **Spherical coordinates · control** and click an empty spot on the globe to set the origin. You can also enter latitude `40.73` and longitude `-73.99` under **Origin & filters**, then click **Explore**. The results drawer shows both rankings and their geographic distances by rank. In the coordinate control, the two rankings generally agree. [Open the demo](http://127.0.0.1:8765/)
+Open the local explorer, enter `New York` as City of Origin and `rock` as Genre, choose **Spherical coordinates · control**, then click **Explore**. The results drawer shows both rankings and their geographic distances by rank. In the coordinate control, the two rankings generally agree. [Open the demo](http://127.0.0.1:8765/)
 
 Switch to **Embedding** to orbit the Three.js point cloud. Drag the **Geography–Embedding** slider to move stations between their actual locations on a 3D globe and their PCA positions. Press **Play** to watch the transition with motion trails for the top results. At the geography end, colored arcs trace routes from the origin to ranked stations. The globe uses bundled Natural Earth boundaries and requires WebGL 2. Open **Info** and select a cluster to isolate its stations, or choose **All clusters** to restore the full view. The slider and cluster filters affect the plot. **Aa** toggles top station names, and clicking a station streams audio from its provider.
 
