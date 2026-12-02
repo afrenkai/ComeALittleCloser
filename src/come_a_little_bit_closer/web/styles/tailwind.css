@@ -1,0 +1,87 @@
+@import "tailwindcss" source(none);
+@source "../templates";
+@source "../static/explorer.js";
+@source "../static/findings.js";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: Inter, ui-sans-serif, system-ui, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-geographic: var(--geographic);
+  --color-embedding: var(--embedding);
+  --color-shared: var(--shared);
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --background: #f5f6fb;
+    --foreground: #171b32;
+    --card: #fff;
+    --card-foreground: var(--foreground);
+    --popover: #fff;
+    --popover-foreground: var(--foreground);
+    --primary: #5041cc;
+    --primary-foreground: #fff;
+    --secondary: #eeecff;
+    --secondary-foreground: #392a9e;
+    --muted: #edf0f7;
+    --muted-foreground: #58617a;
+    --accent: #eeecff;
+    --accent-foreground: #392a9e;
+    --destructive: #bc274a;
+    --border: #dce0ed;
+    --input: #ced4e4;
+    --ring: #7263e0;
+    --geographic: #176293;
+    --embedding: #a13682;
+    --shared: #825500;
+  }
+
+  .dark {
+    color-scheme: dark;
+    --background: #111b32;
+    --foreground: #f2f3ff;
+    --card: #18233c;
+    --card-foreground: var(--foreground);
+    --popover: #1b2540;
+    --popover-foreground: var(--foreground);
+    --primary: #c1baff;
+    --primary-foreground: #20174d;
+    --secondary: #292747;
+    --secondary-foreground: #e0dbff;
+    --muted: #27334d;
+    --muted-foreground: #cad1e7;
+    --accent: #333151;
+    --accent-foreground: #f1ecff;
+    --destructive: #fb8aa5;
+    --border: #3d4761;
+    --input: #536084;
+    --ring: #b6aaff;
+    --geographic: #7dd8ff;
+    --embedding: #f7aadb;
+    --shared: #f4db86;
+  }
+
+  * { @apply border-border; }
+  body { @apply bg-background text-foreground font-sans antialiased; }
+  button:not(:disabled), summary { @apply cursor-pointer; }
+}

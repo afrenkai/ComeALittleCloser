@@ -1,6 +1,6 @@
 # Come A Little Bit Closer
 
-A radio explorer and research codebase comparing geographic and embedding neighborhoods. FastAPI and DuckDB serve a full-screen HTMX/Canvas globe and a three-dimensional PCA view. The five text baselines are Qwen3, BGE-M3, multilingual E5, EmbeddingGemma 2, and CLAP's text tower.
+A radio explorer and research codebase comparing geographic and embedding neighborhoods. FastAPI and DuckDB back an HTMX explorer with an interactive globe and a three-dimensional PCA view. The five text baselines are Qwen3, BGE-M3, multilingual E5, EmbeddingGemma 2, and CLAP's text tower.
 
 **Team progress (2026-11-04):** see [docs/PROGRESS.md](docs/PROGRESS.md) for a plain-language summary of the layer-wise probe, reflected-geography and fix results (each frozen and tested once on held-out cities), the fix's baselines, the fresh-towns test (frozen and tested once on 32,148 new towns), figures, and next steps.
 
@@ -19,7 +19,7 @@ uv run --locked --no-group cpu -m come_a_little_bit_closer.data.radio_browser
 uv run --locked --no-group cpu uvicorn come_a_little_bit_closer.web.app:create_app --factory --host 127.0.0.1 --port 8765
 ```
 
-Open the local explorer and enter `nearest rock station`. Choose **Spherical coordinates · control** and click an empty spot on the globe to set the origin. You can also enter latitude `40.73` and longitude `-73.99` under **Origin & filters**, then click **Explore**. The results drawer shows both rankings and their geographic distances by rank. In the coordinate control, the two rankings generally agree. [Open the demo](http://127.0.0.1:8765/)
+Open the local explorer and enter `nearest rock station` in the bottom search dock. Choose **Spherical coordinates · control** and click an empty spot on the globe to set the origin. You can also enter latitude `40.73` and longitude `-73.99` under **Filters**, then click **Explore**. The results drawer shows both rankings and their geographic distances by rank. The theme button in the header switches between light and dark. [Open the demo](http://127.0.0.1:8765/)
 
 Switch to **Embedding** to orbit the Three.js point cloud. Drag the **Geography–Embedding** slider to move stations between their actual locations on a 3D globe and their PCA positions. Press **Play** to watch the transition with motion trails for the top results. At the geography end, colored arcs trace routes from the origin to ranked stations. The globe uses bundled Natural Earth boundaries and requires WebGL 2. Open **Info** and select a cluster to isolate its stations, or choose **All clusters** to restore the full view. The slider and cluster filters affect the plot. **Aa** toggles top station names, and clicking a station streams audio from its provider.
 
@@ -103,6 +103,15 @@ uv run --locked --extra research -m come_a_little_bit_closer.evaluation.location
 Acquisition metadata is in `data/manifest.json`; exact experiment checksums remain in the frozen plans. The live API is not an archive. [Batch execution](ops/README.md) describes the compute-only remote boundary and Ampere commands.
 
 ## Development
+
+`static/ui.css` ships with the app. When editing Jinja components or Tailwind classes, regenerate it from the project root with Node.js and npm.
+
+```bash
+npm ci
+npm run build:css
+```
+
+The Jinja templates use shadcn-htmx components with the existing HTMX endpoints. The running demo serves local CSS and JavaScript assets. [Component source and license](src/come_a_little_bit_closer/web/static/vendor/ASSETS.md).
 
 ```bash
 uv run --locked ruff check src tests

@@ -1,66 +1,69 @@
+{% from "ui/button.html" import button %}
+{% from "ui/input.html" import input %}
+{% from "ui/label.html" import label %}
+{% from "ui/select.html" import select_open, select_close, option %}
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="dark">
   <meta name="description" content="Explore geographic and embedding neighborhoods of radio stations.">
   <title>Come A Little Bit Closer</title>
+  <script src="/static/theme.js"></script>
+  <link rel="stylesheet" href="/static/ui.css">
   <link rel="stylesheet" href="/static/explorer.css">
   <script src="/static/vendor/htmx-2.0.4.min.js" defer></script>
   <script src="/static/vendor/d3-7.9.0.min.js" defer></script>
   <script src="/static/explorer.js" defer></script>
 </head>
-<body>
-  <header class="app-title">
-    <a href="/">Come A Little Bit Closer<span>↗</span></a>
-  </header>
-  <a class="findings-link" href="/findings">Findings</a>
-  <main id="results" aria-label="Station neighborhood visualization" aria-live="polite" aria-busy="false">
-    {% with result = initial_search %}{% include 'results.html' %}{% endwith %}
+<body class="min-h-dvh lg:flex lg:h-dvh lg:flex-col lg:overflow-hidden">
+  {% with active_page = "explorer" %}{% include "header.html" %}{% endwith %}
+
+  <main id="results" class="mx-auto w-full max-w-[1600px] px-3 pt-3 pb-[max(4rem,calc(env(safe-area-inset-bottom)+3.5rem))] md:px-6 lg:min-h-0 lg:flex-1" aria-label="Station neighborhood visualization" aria-live="polite" aria-busy="false">
+    {% with result = initial_search %}{% include "results.html" %}{% endwith %}
   </main>
-  <form id="search-form" class="control-bar" action="/explore" method="get" hx-get="/explore" hx-target="#results" hx-swap="innerHTML" hx-sync="this:replace" hx-indicator="#search-progress">
-    <div class="query-field">
-      <div class="query-label-row">
-        <label for="query">query text</label>
-        <button id="genre-chip" class="genre-chip" type="button" aria-label="Clear station tag filter" hidden>
-          <span id="genre-chip-text"></span><span aria-hidden="true">×</span>
-        </button>
-      </div>
-      <input id="query" name="query" type="text" value="" maxlength="500" required placeholder="Enter query text">
+  <form id="search-form" class="fixed bottom-[max(.75rem,env(safe-area-inset-bottom))] left-1/2 z-20 grid w-[calc(100%-1.5rem)] max-w-[34rem] -translate-x-1/2 grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_auto_auto] items-center gap-1.5 rounded-xl border bg-card/95 p-1.5 shadow-lg backdrop-blur-md" action="/explore" method="get" hx-get="/explore" hx-target="#results" hx-swap="innerHTML" hx-sync="this:replace" hx-indicator="#search-progress">
+    <div class="relative min-w-0">
+      {{ label("query text", for_="query", extra_class="sr-only") }}
+      {% set genre_chip %}<span id="genre-chip-text" class="truncate"></span><span aria-hidden="true">×</span>{% endset %}
+      {{ button(genre_chip, variant="secondary", size="xs", id="genre-chip", aria_label="Clear station tag filter", extra_class="absolute! bottom-full left-0 mb-2 max-w-40 shadow-sm", hidden="hidden") }}
+      {{ input(id="query", name="query", value="", maxlength=500, required=true, placeholder="Query text", extra_class="h-8! bg-background px-2!") }}
     </div>
-    <label class="model-field">
-      <span>Representation</span>
-      <select id="model" name="model" required>
-        <option value="" disabled selected>Choose a model</option>
+    <div class="min-w-0">
+      {{ label("Representation", for_="model", extra_class="sr-only") }}
+      {{ select_open(id="model", name="model", required=true, title="Representation", extra_class="h-8! truncate pl-2! pr-6!") }}
+        {{ option("", "Model", selected=true, disabled=true) }}
         {% for model in models %}
-        <option value="{{ model.model_id }}" {% if not model.available %}disabled{% endif %}>{{ model.label }}{% if not model.available %} · pending{% endif %}</option>
+          {{ option(model.model_id, model.label ~ (" · pending" if not model.available else ""), disabled=not model.available) }}
         {% endfor %}
-      </select>
-    </label>
-    <details class="advanced-controls">
-      <summary title="Origin and filters" aria-label="Origin and filters">⌖</summary>
-      <div class="advanced-panel">
-        <div class="advanced-heading">Origin & filters</div>
-        <label>Latitude<input id="latitude" name="latitude" type="number" min="-90" max="90" step="any" value="" required></label>
-        <label>Longitude<input id="longitude" name="longitude" type="number" min="-180" max="180" step="any" value="" required></label>
-        <label>Station tag<input id="genre" name="genre" type="text" value="" maxlength="100" placeholder="Detect from query"></label>
-        <label>Neighbors<input id="limit" name="limit" type="number" min="1" max="50" value="10" required></label>
-        <p>Genres are matched from query text. Use a station tag to disambiguate. Origin coordinates are appended to learned queries.</p>
+      {{ select_close() }}
+    </div>
+    <details class="advanced-controls sm:relative">
+      <summary title="Origin and filters" aria-label="Origin and filters" class="flex h-8 list-none items-center rounded-md px-1.5 text-xs font-medium outline-none hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50 sm:px-2 [&::-webkit-details-marker]:hidden">Filters</summary>
+      <div class="absolute inset-x-0 bottom-full z-20 mb-2 grid grid-cols-2 gap-3 rounded-xl border bg-popover p-4 text-popover-foreground shadow-lg sm:right-0 sm:left-auto sm:w-88">
+        <h2 class="col-span-2 text-sm font-semibold">Origin and filters</h2>
+        <div class="min-w-0">{{ label("Latitude", for_="latitude", extra_class="mb-2") }}{{ input(type="number", id="latitude", name="latitude", min=-90, max=90, step="any", value="", required=true) }}</div>
+        <div class="min-w-0">{{ label("Longitude", for_="longitude", extra_class="mb-2") }}{{ input(type="number", id="longitude", name="longitude", min=-180, max=180, step="any", value="", required=true) }}</div>
+        <div class="min-w-0">{{ label("Station tag", for_="genre", extra_class="mb-2") }}{{ input(id="genre", name="genre", value="", maxlength=100, placeholder="Detect from query") }}</div>
+        <div class="min-w-0">{{ label("Neighbors", for_="limit", extra_class="mb-2") }}{{ input(type="number", id="limit", name="limit", min=1, max=50, value=10, required=true) }}</div>
+        <p class="col-span-2 text-xs leading-relaxed text-muted-foreground">The explorer detects genres from query text. Use a station tag to disambiguate.</p>
       </div>
     </details>
-    <button class="submit-button" type="submit" aria-label="Compare neighborhoods">Explore <span aria-hidden="true">↗</span></button>
-    <span id="search-progress" class="htmx-indicator" role="status">Comparing…</span>
-    <p id="request-error" class="request-error" role="alert" hidden></p>
+    {{ button("Explore", type="submit", size="sm", aria_label="Compare neighborhoods", extra_class="px-2! text-xs! sm:px-3!") }}
+    <span id="search-progress" class="htmx-indicator pointer-events-none absolute right-0 bottom-full z-10 mb-2 rounded-md border bg-card px-2 py-1.5 text-xs font-medium shadow-sm" role="status">Comparing…</span>
+    <p id="request-error" class="col-span-full rounded-md border border-destructive/30 bg-card px-2 py-1.5 text-xs text-destructive" role="alert" hidden></p>
   </form>
-  <section id="station-player" class="station-player" aria-label="Station player" hidden>
-    <div class="player-heading">
-      <div><strong id="player-station-name"></strong><span id="player-station-country"></span></div>
-      <button id="player-retry" type="button" aria-label="Retry station stream" title="Retry" hidden>↻</button>
-      <button id="player-close" type="button" aria-label="Close station player">×</button>
+  <section id="station-player" class="fixed bottom-[max(4rem,calc(env(safe-area-inset-bottom)+3.5rem))] left-3 z-30 w-80 max-w-[calc(100vw-1.5rem)] rounded-xl border bg-card p-3 text-card-foreground shadow-lg md:left-6" aria-label="Station player" hidden>
+    <div class="mb-2 flex items-start gap-1">
+      <div class="mr-auto min-w-0">
+        <strong id="player-station-name" class="block truncate text-sm"></strong>
+        <span id="player-station-country" class="block text-xs text-muted-foreground"></span>
+      </div>
+      {{ button("↻", variant="ghost", size="icon-sm", id="player-retry", aria_label="Retry station stream", title="Retry", hidden="hidden") }}
+      {{ button("×", variant="ghost", size="icon-sm", id="player-close", aria_label="Close station player") }}
     </div>
-    <audio id="station-audio" controls preload="none" aria-label="Selected station audio"></audio>
-    <p id="player-status" role="status" aria-live="polite"></p>
+    <audio id="station-audio" class="block h-10 w-full" controls preload="none" aria-label="Selected station audio"></audio>
+    <p id="player-status" class="mt-1 text-xs text-muted-foreground" role="status" aria-live="polite"></p>
   </section>
 </body>
 </html>

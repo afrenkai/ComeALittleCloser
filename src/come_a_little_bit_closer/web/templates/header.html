@@ -1,0 +1,16 @@
+{% from "ui/button.html" import button %}
+<header class="shrink-0 border-b bg-card">
+  <div class="mx-auto flex h-14 max-w-[1600px] items-center justify-between gap-2 px-3 md:h-15 md:px-6">
+    <a class="flex min-w-0 items-center gap-2.5 rounded-sm text-sm font-semibold tracking-tight focus-visible:ring-2 focus-visible:ring-ring md:text-base" href="/">
+      <span class="hidden size-8 shrink-0 place-items-center rounded-lg bg-primary text-base text-primary-foreground min-[350px]:grid" aria-hidden="true">◉</span>
+      <span class="leading-tight">Come A Little Bit Closer</span>
+    </a>
+    <nav aria-label="Main navigation" class="flex shrink-0 items-center gap-1 text-sm font-medium">
+      {% for slug, path, label in [("explorer", "/", "Explorer"), ("findings", "/findings", "Findings")] %}
+      <a class="rounded-md px-2 py-1.5 hover:bg-muted hover:text-foreground sm:px-3 {% if slug == active_page %}bg-secondary text-secondary-foreground{% else %}text-muted-foreground{% endif %}" href="{{ path }}"{% if slug == active_page %} aria-current="page"{% endif %}>{{ label }}</a>
+      {% endfor %}
+      {% set theme_icon %}<span class="text-lg leading-none dark:hidden" aria-hidden="true">☾</span><span class="hidden text-lg leading-none dark:inline" aria-hidden="true">☀</span>{% endset %}
+      {{ button(theme_icon, variant="outline", size="icon-sm", pressed=false, aria_label="Dark mode", title="Toggle light and dark mode", data_theme_toggle="") }}
+    </nav>
+  </div>
+</header>

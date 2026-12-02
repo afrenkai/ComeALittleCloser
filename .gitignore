@@ -16,6 +16,7 @@ htmlcov/
 *.egg-info/
 build/
 dist/
+node_modules/
 formal/.lake/
 paper/build/
 data/raw/*

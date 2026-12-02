@@ -98,15 +98,20 @@
     const frameCenter = projectionData ? projectionData.frame_center : { x: 0, y: 0, z: 0 };
     const frameRadius = Math.max(projectionData ? projectionData.frame_radius : 1, 1e-9);
     const clusterColors = d3.schemeTableau10;
-    const ringColors = { geographic: "#77caff", embedding: "#ffae78", shared: "#ecf2b2", other: "#d7e9cd" };
+    const mapTheme = getComputedStyle(stage);
+    const ringColors = {
+      geographic: mapTheme.getPropertyValue("--geographic").trim(),
+      embedding: mapTheme.getPropertyValue("--embedding").trim(),
+      shared: mapTheme.getPropertyValue("--shared").trim(),
+      other: "#d5ddf5",
+    };
     const pointers = new Map();
     const legend = container.querySelector("[data-cluster-legend]");
     const tradeoffKey = container.querySelector("[data-tradeoff-key]");
-    const searchForm = document.getElementById("search-form");
+    const originHint = container.querySelector("[data-origin-hint]");
     const blendControl = container.querySelector("[data-projection-mix]");
     const blendInput = blendControl.querySelector("input");
     const playButton = blendControl.querySelector("[data-blend-play]");
-    const playIcon = playButton.querySelector("span");
     const shiftPanel = container.querySelector("[data-rank-shifts]");
     const mapActions = container.querySelectorAll("[data-map-zoom], [data-map-reset], [data-map-labels]");
     let selectedCluster = null, embeddingScene = null, sceneRequested = false, blend = 1;
@@ -165,7 +170,10 @@
       }).catch(() => requestDraw());
     }
     function globeVisible(coordinates) { return d3.geoDistance([-state.rotation[0], -state.rotation[1]], coordinates) < Math.PI / 2 - .00001; }
-    function plotFrame() { return { left: 35, right: width - 35, top: 100, bottom: Math.max(190, height - (width < 800 ? 210 : 160)) }; }
+    function plotFrame() {
+      const top = (width < 440 ? 80 : 52) + (state.view === "embedding" && !blendControl.hidden ? 28 : 0);
+      return { left: 24, right: width - 24, top, bottom: height - 18 };
+    }
     function scatterCenter() { const frame = plotFrame(); return [width / 2 + state.scatterPanX * width, (frame.top + frame.bottom) / 2 + state.scatterPanY * height]; }
     function scatterScale() { const frame = plotFrame(); return Math.min(frame.right - frame.left, frame.bottom - frame.top) * .44 * state.scatterZoom; }
     function viewAngles(amount = blend) {
@@ -219,7 +227,7 @@
       if (boxX + boxWidth > width - 6) boxX = x - 9 - boxWidth;
       boxY = Math.max(6, Math.min(height - boxHeight - 6, boxY));
       context.beginPath(); context.roundRect(boxX, boxY, boxWidth, boxHeight, 3);
-      context.fillStyle = "#071417e6"; context.fill(); context.strokeStyle = "#ffffff17"; context.lineWidth = 1; context.stroke();
+      context.fillStyle = "#121a33ed"; context.fill(); context.strokeStyle = "#b8c3f244"; context.lineWidth = 1; context.stroke();
       context.fillStyle = color; context.textAlign = "left"; context.textBaseline = "middle"; context.fillText(text, boxX + paddingX, boxY + boxHeight / 2 + .5);
       context.restore();
     }
@@ -247,13 +255,9 @@
     function countryColor(feature) {
       if (countryColors.has(feature)) return countryColors.get(feature);
       const code = feature.properties.ADM0_A3;
-      const center = d3.geoCentroid(feature), latitude = center[1], longitude = center[0];
-      let color = "#829762";
-      if (code === "ATA" || code === "GRL") color = "#e4e8dd";
-      else if (latitude > 15 && latitude < 35 && longitude > -20 && longitude < 65) color = "#b7a776";
-      else if (latitude < -18 && latitude > -34 && longitude > 112) color = "#b09b6c";
-      else if (Math.abs(latitude) > 55) color = "#90a17a";
-      else if (Math.abs(latitude) < 15) color = "#648d55";
+      const latitude = d3.geoCentroid(feature)[1];
+      const color = code === "ATA" || code === "GRL" ? "#a5b2d0"
+        : d3.interpolateRgb("#526d91", "#8585ad")(Math.min(1, Math.abs(latitude) / 75));
       countryColors.set(feature, color);
       return color;
     }
@@ -263,16 +267,18 @@
       cachedJson("/static/vendor/ne_50m_admin_0_countries.geojson").then((collection) => { if (!canvas.isConnected) return; fineCountries = collection; requestDraw(); }).catch(() => { loadingFine = false; });
     }
     function drawGlobe() {
-      globe.translate([width / 2, height * .47]).scale(Math.min(width * .37, height * .385) * state.globeZoom).rotate(state.rotation);
+      const frame = plotFrame();
+      const centerY = (frame.top + frame.bottom) / 2;
+      globe.translate([width / 2, centerY]).scale(Math.min(width * .39, (frame.bottom - frame.top) * .43) * state.globeZoom).rotate(state.rotation);
       const sphere = { type: "Sphere" };
       context.save();
-      context.shadowColor = "#4c8fbd35"; context.shadowBlur = 40;
+      context.shadowColor = "#8f92ff32"; context.shadowBlur = 48;
       context.beginPath(); path(sphere);
-      const ocean = context.createLinearGradient(0, height * .15, width * .8, height * .8); ocean.addColorStop(0, "#377baf"); ocean.addColorStop(1, "#174e79"); context.fillStyle = ocean; context.fill(); context.shadowBlur = 0;
-      context.beginPath(); path(graticule); context.strokeStyle = "#c1d9e126"; context.lineWidth = .6; context.stroke();
+      const ocean = context.createLinearGradient(width * .30, height * .15, width * .65, height * .9); ocean.addColorStop(0, "#40598a"); ocean.addColorStop(1, "#22365e"); context.fillStyle = ocean; context.fill(); context.shadowBlur = 0;
+      context.beginPath(); path(graticule); context.strokeStyle = "#a7b9f030"; context.lineWidth = .6; context.stroke();
       const visibleCountries = state.globeZoom >= 2.5 && fineCountries ? fineCountries : countries;
       if (visibleCountries) visibleCountries.features.forEach((feature) => {
-        context.beginPath(); path(feature); context.fillStyle = countryColor(feature); context.fill(); context.strokeStyle = "#3b553c9e"; context.lineWidth = state.globeZoom > 8 ? .9 : .55; context.stroke();
+        context.beginPath(); path(feature); context.fillStyle = countryColor(feature); context.fill(); context.strokeStyle = "#22395cbf"; context.lineWidth = state.globeZoom > 8 ? .9 : .6; context.stroke();
       });
       if (visibleCountries && activeStation) {
         const active = globeStations.get(activeStation);
@@ -281,7 +287,7 @@
           context.beginPath(); path(feature); context.fillStyle = "#f4f6e81a"; context.fill(); context.strokeStyle = "#f4f6e8cc"; context.lineWidth = 1.4; context.stroke();
         });
       }
-      context.beginPath(); path(sphere); context.strokeStyle = "#b3d0d47d"; context.lineWidth = 1; context.stroke();
+      context.beginPath(); path(sphere); context.strokeStyle = "#9db3e095"; context.lineWidth = 1; context.stroke();
       context.restore();
       requestFineCountries();
       if (geographicOrigin) neighborIds.forEach((stationId) => {
@@ -298,11 +304,11 @@
         const position = globe(coordinates);
         if (position[0] < -15 || position[0] > width + 15 || position[1] < -15 || position[1] > height + 15) return;
         const group = category(stationId), active = stationId === activeStation;
-        if (group === "other" && !active) marker(position[0], position[1], "#e4efd5b8", state.globeZoom > 8 ? 2 : 1.5);
+        if (group === "other" && !active) marker(position[0], position[1], "#e7e9fd75", state.globeZoom > 8 ? 1.8 : 1.2);
         else foreground.push({ stationId, position, group, active });
         hitPoints.push({ station, x: position[0], y: position[1], selected: group !== "other", depth: 0 });
       });
-      foreground.forEach((point) => marker(point.position[0], point.position[1], ringColors[point.group], point.active ? 5 : 3.4, "#12302a", point.active));
+      foreground.forEach((point) => marker(point.position[0], point.position[1], ringColors[point.group], point.active ? 5 : 3.4, "#15223e", point.active));
       if (geographicOrigin && globeVisible(geographicOrigin)) originMarker(globe(geographicOrigin));
       labelNeighbors("globe");
     }
@@ -386,15 +392,11 @@
     }
     function drawTradeoffs() {
       if (!tradeoffPlot) return;
-      const desktopDrawer = width >= 800 && drawer?.open;
-      const drawerTop = width < 800 && drawer && !drawer.open
-        ? drawer.getBoundingClientRect().top : Infinity;
-      const margin = width < 500 ? 48 : 82;
       const frame = {
-        left: margin,
-        top: width < 500 ? 108 : 133,
-        right: desktopDrawer ? drawer.offsetLeft - 28 : width - 29,
-        bottom: Math.min(drawerTop, searchForm.getBoundingClientRect().top) - 50,
+        left: width < 500 ? 42 : 66,
+        top: width < 440 ? 116 : 95,
+        right: width - 26,
+        bottom: height - 50,
       };
       if (frame.bottom > frame.top && frame.right > frame.left) {
         hitPoints = tradeoffPlot.draw(context, frame, activeStation, stations);
@@ -460,10 +462,7 @@
       blendControl.hidden = !embedding || !embeddingScene?.hasGlobe;
       mapActions.forEach((action) => { action.hidden = tradeoffs; });
       if (!embedding && embeddingScene) embeddingScene.hide();
-      if (tradeoffs) {
-        if (width < 800 && drawer) drawer.open = false;
-        loadTradeoffs();
-      }
+      if (tradeoffs) loadTradeoffs();
       if (embedding && projectionData) {
         loadEmbeddingScene();
         const variance = projectionData.explained_variance_ratio.reduce((sum, value) => sum + value, 0) * 100;
@@ -491,7 +490,7 @@
       playButton.dataset.playing = String(playing);
       playButton.title = playing ? "Pause transition" : "Play transition";
       playButton.setAttribute("aria-label", `${playing ? "Pause" : "Play"} geography–embedding transition`);
-      playIcon.textContent = playing ? "Ⅱ" : "▶";
+      playButton.textContent = playing ? "Ⅱ" : "▶";
     }
     function pauseTransition() {
       if (!playback) return;
@@ -538,8 +537,9 @@
       });
       import("./rank-shifts.js").then(({ createRankShifts }) => {
         if (!shiftPanel.isConnected) return;
+        const chartTheme = getComputedStyle(shiftPanel);
         rankShifts = createRankShifts(shiftPanel, result.geographic_neighbors, result.embedding_neighbors, {
-          colorFor: (stationId) => ringColors[category(stationId)],
+          colorFor: (stationId) => chartTheme.getPropertyValue(`--${category(stationId)}`).trim(),
           onFocus: setActive,
           onListen: (station) => {
             setActive(station.station_id);
@@ -564,16 +564,18 @@
       for (const filter of filters) {
         const button = document.createElement("button");
         button.type = "button";
+        button.className = "flex items-center gap-1.5 rounded-md px-2 py-1 text-left text-xs font-medium outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring aria-pressed:bg-primary aria-pressed:text-primary-foreground";
         button.setAttribute("aria-pressed", String(filter.cluster_id === selectedCluster));
         if (filter.cluster_id !== null) {
           const swatch = document.createElement("i");
+          swatch.className = "size-2 shrink-0 rounded-full";
           swatch.style.backgroundColor = clusterColor(filter.cluster_id);
           button.append(swatch);
         }
         const label = document.createElement("span");
         label.textContent = filter.label;
         const count = document.createElement("span");
-        count.className = "cluster-count";
+        count.className = "ml-auto tabular-nums opacity-75";
         count.textContent = filter.count.toLocaleString();
         button.append(label, count);
         button.addEventListener("click", () => {
@@ -687,7 +689,9 @@
       if (state.view !== "globe") return;
       const center = globe.translate(); if (Math.hypot(point.x - center[0], point.y - center[1]) > globe.scale()) return;
       const coordinates = globe.invert([point.x, point.y]); if (!coordinates || !coordinates.every(Number.isFinite)) return;
-      document.getElementById("latitude").value = coordinates[1].toFixed(5); document.getElementById("longitude").value = coordinates[0].toFixed(5); geographicOrigin = coordinates; requestDraw();
+      document.getElementById("latitude").value = coordinates[1].toFixed(5); document.getElementById("longitude").value = coordinates[0].toFixed(5); geographicOrigin = coordinates;
+      if (originHint) originHint.hidden = true;
+      requestDraw();
       const form = document.getElementById("search-form"); if (formReady(form)) form.requestSubmit();
     });
     canvas.addEventListener("wheel", (event) => { if (state.view === "tradeoffs") return; event.preventDefault(); const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? height : 1; const factor = Math.exp(-event.deltaY * unit * (event.ctrlKey ? .008 : .0015)); zoom(Math.max(.5, Math.min(2, factor)), pointerLocation(event)); }, { passive: false });

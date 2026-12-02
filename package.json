@@ -1,0 +1,11 @@
+{
+  "name": "come-a-little-bit-closer-web",
+  "private": true,
+  "scripts": {
+    "build:css": "tailwindcss -i src/come_a_little_bit_closer/web/styles/tailwind.css -o src/come_a_little_bit_closer/web/static/ui.css --minify"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "4.3.5",
+    "tailwindcss": "4.3.5"
+  }
+}

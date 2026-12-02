@@ -3,6 +3,7 @@ export function createRankShifts(panel, geographic, embedding, { colorFor, onFoc
   const status = panel.querySelector("[data-rank-shift-status]");
   const instruction = status.textContent;
   const context = canvas.getContext("2d");
+  const theme = getComputedStyle(panel);
   const geographicRanks = new Map(geographic.map((station, index) => [station.station_id, index + 1]));
   const embeddingRanks = new Map(embedding.map((station, index) => [station.station_id, index + 1]));
   const stations = new Map(geographic.concat(embedding).map((station) => [station.station_id, station]));
@@ -53,9 +54,9 @@ export function createRankShifts(panel, geographic, embedding, { colorFor, onFoc
     context.setTransform(resolution, 0, 0, resolution, 0, 0);
     context.clearRect(0, 0, width, height);
     context.globalAlpha = 1;
-    context.font = "9px Inter, sans-serif";
+    context.font = "10px Inter, system-ui, sans-serif";
     context.textBaseline = "middle";
-    context.fillStyle = "#9ab8b1";
+    context.fillStyle = theme.getPropertyValue("--muted-foreground").trim();
     for (let rank = 1; rank <= count; rank++) {
       if (spacing < 12 && rank !== 1 && rank !== count && rank % 5 !== 0) continue;
       context.textAlign = "right"; context.fillText(String(rank), left - 7, rankY(rank));
@@ -63,7 +64,7 @@ export function createRankShifts(panel, geographic, embedding, { colorFor, onFoc
     }
     if (hasOutside) {
       context.beginPath(); context.moveTo(left, outsideY); context.lineTo(right, outsideY);
-      context.strokeStyle = "#76989166"; context.lineWidth = 1;
+      context.strokeStyle = theme.getPropertyValue("--input").trim(); context.lineWidth = 1;
       context.setLineDash([3, 3]); context.stroke(); context.setLineDash([]);
       context.textAlign = "center";
       context.fillText("Outside ranked list", width / 2, outsideY + 10);
@@ -127,12 +128,14 @@ export function createRankShifts(panel, geographic, embedding, { colorFor, onFoc
   const observer = new ResizeObserver(render);
   observer.observe(canvas);
   panel.addEventListener("toggle", render);
+  document.addEventListener("themechange", render);
 
   return {
     draw,
     dispose() {
       observer.disconnect();
       panel.removeEventListener("toggle", render);
+      document.removeEventListener("themechange", render);
     },
   };
 }

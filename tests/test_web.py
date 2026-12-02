@@ -126,6 +126,9 @@ def test_html_fragments_escape_snapshot_data(
         assert page.status_code == fragment.status_code == 200
         assert "hx-get" in page.text
         assert "query text" in page.text
+        assert 'data-slot="input"' in page.text
+        assert 'data-theme-toggle=""' in page.text
+        assert client.get("/static/ui.css").is_success
         assert "Search stations" not in page.text
         assert "catalog-status" not in page.text
         assert 'id="station-audio"' in page.text

@@ -10,6 +10,8 @@ D3 7.9.0 is vendored from <https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js>
 
 Three.js 0.183.2 uses `build/three.module.min.js` and `build/three.core.min.js` from the official [npm release](https://registry.npmjs.org/three/-/three-0.183.2.tgz). The embedding view loads both files locally. The MIT license is in `three-0.183.2/LICENSE`.
 
+The explorer uses the Button, Input, Label, Select, Badge, Slider, Card, and Collapsible Jinja templates from [shadcn-htmx](https://github.com/productdevbook/shadcn-htmx/tree/7c9626197faa1040d7e73711072f6e924f919b05/registry/jinja2). They are copied into `templates/ui/` with the MIT license. The templates use Jinja's implicit `kwargs` for optional attributes. Tailwind CSS 4.3.5 compiles their styles into `static/ui.css`. See `TAILWIND-LICENSE`.
+
 Country boundaries, downloaded 2026-10-17 from the official Natural Earth repository (public domain):
 
 | File | Source | SHA-256 |
