@@ -1,5 +1,5 @@
 (() => {
-  const state = { view: "globe", rotation: null, globeZoom: 1, yaw: -.35, pitch: .2, scatterZoom: 1, scatterPanX: 0, scatterPanY: 0, drawerOpen: false, rankShiftsOpen: false, modelId: null, labels: false };
+  const state = { view: "globe", rotation: null, globeZoom: 1, yaw: -.35, pitch: .2, scatterZoom: 1, scatterPanX: 0, scatterPanY: 0, drawerOpen: false, rankShiftsOpen: true, modelId: null, labels: false };
   const requests = new Map();
   const countryColors = new WeakMap();
   const xhrSequences = new WeakMap();
@@ -152,7 +152,6 @@
     const canvas = container.querySelector("[data-world-map]"), context = canvas.getContext("2d"), stage = container.querySelector("[data-map-stage]");
     const tooltip = container.querySelector("[data-map-tooltip]"), loading = container.querySelector("[data-map-loading]"), empty = container.querySelector("[data-projection-empty]");
     const note = container.querySelector("[data-projection-note]"), drawer = container.querySelector("[data-results-drawer]"), rows = container.querySelectorAll("[data-station-row]");
-    const distanceBars = container.querySelectorAll("[data-distance-station]");
     const labelsButton = container.querySelector("[data-map-labels]");
     const stationPicker = container.querySelector("[data-station-picker]");
     const stationChoices = container.querySelector("[data-station-choices]");
@@ -184,6 +183,7 @@
     const pointers = new Map();
     const legend = container.querySelector("[data-cluster-legend]");
     const tradeoffKey = container.querySelector("[data-tradeoff-key]");
+    const globeSymbolLegend = container.querySelector("[data-globe-symbol-legend]");
     const blendControl = container.querySelector("[data-projection-mix]");
     const blendInput = blendControl.querySelector("input");
     const playButton = blendControl.querySelector("[data-blend-play]");
@@ -541,7 +541,6 @@
       if (activeStation === stationId) return;
       activeStation = stationId;
       rows.forEach((row) => row.classList.toggle("is-active", row.dataset.stationRow === stationId));
-      distanceBars.forEach((bar) => bar.classList.toggle("is-active", bar.dataset.distanceStation === stationId));
       rankShifts?.draw(stationId);
       requestDraw();
     }
@@ -633,6 +632,7 @@
       empty.hidden = !embedding || Boolean(projectionData); loading.hidden = view !== "globe" || Boolean(countries); note.hidden = !embedding || !projectionData;
       legend.hidden = !embedding || !projectionData;
       tradeoffKey.hidden = !tradeoffs;
+      globeSymbolLegend.hidden = view !== "globe";
       blendControl.hidden = tradeoffs || !projectionData || !embeddingScene?.hasGlobe;
       mapActions.forEach((action) => { action.hidden = tradeoffs; });
       if (!embedding && embeddingScene) embeddingScene.hide();
@@ -719,7 +719,7 @@
       shiftPanel.addEventListener("toggle", () => {
         if (shiftPanel.isConnected) state.rankShiftsOpen = shiftPanel.open;
       });
-      import("./rank-shifts.js").then(({ createRankShifts }) => {
+      import("./rank-shifts.js?v=rank-distances-1").then(({ createRankShifts }) => {
         if (!shiftPanel.isConnected) return;
         const chartTheme = getComputedStyle(shiftPanel);
         rankShifts = createRankShifts(shiftPanel, result.geographic_neighbors, result.embedding_neighbors, {
@@ -817,10 +817,6 @@
     }
     labelsButton.setAttribute("aria-pressed", String(state.labels));
     labelsButton.addEventListener("click", toggleLabels);
-    distanceBars.forEach((bar) => {
-      bar.addEventListener("pointerenter", () => setActive(bar.dataset.distanceStation));
-      bar.addEventListener("pointerleave", () => setActive(null));
-    });
     container.querySelectorAll("[data-view]").forEach((button) => button.addEventListener("click", () => setView(button.dataset.view)));
     container.querySelectorAll("[data-map-zoom]").forEach((button) => button.addEventListener("click", () => zoom(button.dataset.mapZoom === "in" ? 1.5 : 1 / 1.5)));
     container.querySelector("[data-map-reset]").addEventListener("click", resetView);

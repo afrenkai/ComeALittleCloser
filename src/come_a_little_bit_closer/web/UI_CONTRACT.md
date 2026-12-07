@@ -1,5 +1,11 @@
 # Globe explorer contract
 
+The Globe view has a visible symbol legend at the upper right, beneath the map
+controls. It identifies the origin diamond, geographic/embedding/shared numbered
+markers, unnumbered unfiltered embedding top-ten circles, background catalog
+dots, and origin-to-neighbor links. It explains that shared markers show the
+geographic rank. The legend hides in Embedding and Trade-offs views.
+
 `GET /` renders `index.html` with `request`, `models`, and `initial_search=null`. It performs no retrieval. City of Origin, Genre, and Representation start blank. The initial globe displays the full station catalog. The origin marker, rankings, and projection appear after a search succeeds.
 
 `GET /findings` renders three interactive plots from the bundled paper table values in `static/findings-data.json`. View controls switch the recorded split, population group, or pooling. All-city probe ranges span the three seeds. The smallest-fifth plot instead shows a pooled point estimate and a 95% block-bootstrap interval. Opening the page never submits an explorer query or runs inference.
@@ -16,7 +22,7 @@ The result contains `origin`, `query`, resolved `genre`, `genre_selection` (genr
 
 Query genre matching uses the complete recorded MusicBrainz vocabulary with normalized literal matches and longest-name precedence. Both spatial rankings use the same genre-eligible pool. Without a recognized genre, they use all available stations for the selected representation. Multiple genres require a disambiguating tag. Contradictory query and tag requests return 400. Detected genres are recomputed per request. The learned model's unfiltered ranking uses approximate DuckDB VSS HNSW when available. Genre-filtered rankings and the coordinate control use exact cosine.
 
-The metric `unfiltered_genre_precision_at_k` uses unfiltered model neighbors. Mean distance, excess mean distance, and overlap use the shared eligible pool. The result drawer shows the genre source, raw genre agreement, extra distance, and station tags. A bar chart pairs the geographic distances at each rank, with coordinated highlighting in the chart, ranking lists, and current view. Raw neighbors appear in a collapsible section and remain playable. Empty rankings display no comparison. Unavailable metrics remain null. Genre agreement uses catalog tags.
+The metric `unfiltered_genre_precision_at_k` uses unfiltered model neighbors. Mean distance, excess mean distance, and overlap use the shared eligible pool. The result drawer shows the genre source, raw genre agreement, extra distance, and station tags. Rank changes is expanded by default and replaces the distance-by-rank bar chart. Each geographic distance appears to the left of its rank number; each embedding distance appears to the right of its rank number, in kilometers to one decimal place. The plot reserves space for the labels and coordinates highlighting with the ranking lists and current view. Raw neighbors appear in a collapsible section and remain playable. Empty rankings display no comparison. Unavailable metrics remain null. Genre agreement uses catalog tags.
 
 A projection has `method`, `description`, three `explained_variance_ratio` values, real `x`, `y`, `z` for its `query` and every point, `frame_center` (`x`, `y`, `z`), `frame_radius`, and `clusters`. Each point also has station metadata, `stream_url`, retrieval metrics/ranks, and integer `cluster_id`. Each cluster has `cluster_id`, `label`, and `size`. The frontend does not synthesize a third coordinate. Full-corpus center and radius keep the frame stable across queries and genre filters. Changing models resets the embedding camera.
 

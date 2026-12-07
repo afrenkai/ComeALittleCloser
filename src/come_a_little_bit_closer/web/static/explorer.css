@@ -4,6 +4,39 @@
 
 .world-map { cursor: grab; }
 .world-map.is-dragging { cursor: grabbing; }
+.visual-stage { container-type: inline-size; }
+.map-symbol-legend {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 200px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #18233cef;
+  color: #f2f3ff;
+  box-shadow: 0 4px 16px #0003;
+  backdrop-filter: blur(8px);
+  font-size: 10px;
+  line-height: 1.4;
+}
+.map-symbol-legend h2 { margin: 0 0 8px; font-size: 11px; font-weight: 600; }
+.map-symbol-legend ul { display: grid; gap: 7px; margin: 0; padding: 0; list-style: none; }
+.map-symbol-legend li { display: flex; align-items: center; gap: 9px; }
+.map-symbol-legend p { margin: 10px 0 0; color: #cad1e7; font-size: 9px; }
+.map-symbol { display: inline-flex; flex: 0 0 18px; width: 18px; height: 18px; align-items: center; justify-content: center; }
+.map-symbol-ranked { width: 13px; height: 13px; flex-basis: 13px; margin-inline: 2.5px; border-radius: 50%; border: 1px solid #071417; box-shadow: 0 0 0 1px #e7e9fdbb; color: #071417; font-size: 9px; font-weight: 700; }
+.map-symbol-geographic { background: var(--geographic); }
+.map-symbol-embedding { background: var(--embedding); }
+.map-symbol-shared { background: var(--shared); }
+.map-symbol-unfiltered { background: #d5ddf5; }
+.map-symbol-active { background: #d5ddf5; box-shadow: 0 0 0 2px #fff; }
+.map-symbol-catalog::before { content: ""; width: 4px; height: 4px; border-radius: 50%; background: #e4efd5b8; }
+.map-symbol-link::before { content: ""; width: 18px; height: 1.5px; background: linear-gradient(to right, var(--geographic), var(--embedding)); }
+@container (max-width: 520px) {
+  .map-symbol-legend { top: calc(100% + 48px); width: 178px; padding: 9px; font-size: 9px; }
+  .map-symbol-legend ul { gap: 4px; }
+}
 [data-active-view="tradeoffs"] .world-map { touch-action: auto; cursor: default; }
 
 [data-embedding-webgl] {
@@ -14,13 +47,6 @@
   pointer-events: none;
 }
 
-.distance-bar {
-  width: calc(50% - 1px);
-  max-width: 0.75rem;
-  height: max(2px, var(--distance-height));
-}
-
-.distance-bar.is-active { outline: 1px solid var(--foreground); }
 [data-station-row].is-active { background: var(--accent); }
 
 .htmx-indicator { display: none; }

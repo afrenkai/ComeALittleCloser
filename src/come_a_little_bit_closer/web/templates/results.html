@@ -15,7 +15,8 @@
           {{ button("Embedding", variant="ghost", size="sm", pressed=false, disabled=not result, data_view="embedding", extra_class=tab_style) }}
           {{ button("Trade-offs", variant="ghost", size="sm", pressed=false, disabled=not result or not result.projection or not result.projection.points, data_view="tradeoffs", extra_class=tab_style) }}
         </div>
-        <div class="pointer-events-auto ml-auto flex items-center gap-0.5 rounded-lg border bg-card/90 p-0.5 shadow-sm backdrop-blur-sm" aria-label="Visualization controls">
+        <div class="relative ml-auto">
+        <div class="pointer-events-auto flex items-center gap-0.5 rounded-lg border bg-card/90 p-0.5 shadow-sm backdrop-blur-sm" aria-label="Visualization controls">
           {{ button("+", variant="ghost", size="icon-sm", aria_label="Zoom in", data_map_zoom="in") }}
           {{ button("−", variant="ghost", size="icon-sm", aria_label="Zoom out", data_map_zoom="out") }}
           {{ button("↺", variant="ghost", size="icon-sm", aria_label="Reset view", data_map_reset="") }}
@@ -39,6 +40,21 @@
               <div class="mt-3 grid max-h-35 gap-1 overflow-y-auto border-t pt-2" role="group" aria-label="Show stations by embedding cluster" data-cluster-legend hidden></div>
             </div>
           </details>
+        </div>
+        <aside class="map-symbol-legend pointer-events-auto" aria-label="Globe symbol legend" data-globe-symbol-legend>
+          <h2>Globe symbols</h2>
+          <ul>
+            <li><svg class="map-symbol" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9" fill="none" stroke="#f4f6e870"/><path d="M11 5 17 11 11 17 5 11Z" fill="#ffffef"/></svg><span>City of origin</span></li>
+            <li><span class="map-symbol map-symbol-ranked map-symbol-geographic" aria-hidden="true">1</span><span>Geographic ranking</span></li>
+            <li><span class="map-symbol map-symbol-ranked map-symbol-embedding" aria-hidden="true">1</span><span>Embedding ranking</span></li>
+            <li><span class="map-symbol map-symbol-ranked map-symbol-shared" aria-hidden="true">1</span><span>In both rankings</span></li>
+            <li><span class="map-symbol map-symbol-ranked map-symbol-unfiltered" aria-hidden="true"></span><span>Unfiltered embedding top 10</span></li>
+            <li><span class="map-symbol map-symbol-catalog" aria-hidden="true"></span><span>Other catalog stations</span></li>
+            <li><span class="map-symbol map-symbol-ranked map-symbol-active" aria-hidden="true"></span><span>Hovered / focused station</span></li>
+            <li><span class="map-symbol map-symbol-link" aria-hidden="true"></span><span>Origin-to-neighbor link</span></li>
+          </ul>
+          <p>Numbers show rank; geographic rank when in both lists.</p>
+        </aside>
         </div>
       </div>
       <div class="pointer-events-auto flex max-w-full items-center gap-2 rounded-lg border bg-card/90 px-2 py-1 text-xs text-muted-foreground shadow-sm backdrop-blur-sm" data-projection-mix hidden>
@@ -108,35 +124,12 @@
       </dl>
       {% endif %}
       {% if result.geographic_neighbors and result.embedding_neighbors %}
-      {% set distances = result.geographic_neighbors + result.embedding_neighbors %}
-      {% set maximum = ([1] + distances|map(attribute='distance_km')|list)|max %}
-      <figure class="mt-4 grid grid-cols-[auto_minmax(0,1fr)] gap-x-2 gap-y-1 text-xs text-muted-foreground">
-        <figcaption class="col-span-2 mb-1 text-sm font-medium text-foreground">Distance from origin by rank</figcaption>
-        <div class="flex flex-col justify-between text-right tabular-nums" aria-hidden="true"><span>{{ "{:,.1f}".format(maximum) }} km</span><span>0</span></div>
-        <div class="flex h-16 border-y" aria-hidden="true">
-          {% for geographic in result.geographic_neighbors %}
-          {% set rank = loop.index %}
-          {% set embedding = result.embedding_neighbors[loop.index0] %}
-          <div class="flex min-w-0 flex-1 items-end justify-center gap-px">
-            {% for station, kind in [(geographic, 'geographic'), (embedding, 'embedding')] %}
-            {% if station %}
-            <span class="distance-bar {{ 'bg-geographic/75' if kind == 'geographic' else 'bg-embedding/75' }}" data-distance-station="{{ station.station_id }}"
-                  style="--distance-height: {{ "%.4f"|format(100 * station.distance_km / maximum) }}%"
-                  title="{{ kind|capitalize }} #{{ rank }} · {{ station.name }} · {{ "{:,.1f}".format(station.distance_km) }} km"></span>
-            {% endif %}
-            {% endfor %}
-          </div>
-          {% endfor %}
-        </div>
-        <div class="col-start-2 flex justify-between" aria-hidden="true"><span>Rank 1</span>{% if result.geographic_neighbors|length > 1 %}<span>{{ result.geographic_neighbors|length }}</span>{% endif %}</div>
-        <div class="col-span-2 flex gap-3" aria-hidden="true"><span class="text-geographic">Geographic</span><span class="text-embedding">Embedding</span></div>
-      </figure>
-      {{ collapsible_open(extra_class="mt-3 border-t", attrs={"data-rank-shifts": ""}) }}
+      {{ collapsible_open(open=true, extra_class="mt-3 border-t", attrs={"data-rank-shifts": ""}) }}
         {{ collapsible_trigger("Rank changes") }}
         {{ collapsible_content_open() }}
-          <p id="rank-shift-status" class="min-h-8 text-xs text-muted-foreground" data-rank-shift-status role="status">Hover a line or use ↑ and ↓ to inspect a station.</p>
+          <p id="rank-shift-status" class="line-clamp-3 h-[4.5em] text-xs leading-[1.5] text-muted-foreground" data-rank-shift-status role="status">Hover a line or use ↑ and ↓ to inspect a station.</p>
           <div class="mb-1 flex justify-between text-xs font-medium" aria-hidden="true"><span class="text-geographic">Geographic</span><span class="text-embedding">Embedding</span></div>
-          <canvas data-rank-shift-canvas class="block w-full rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset" tabindex="0" role="img" aria-label="Rank changes. Use arrow keys to inspect a station and Enter to listen." aria-describedby="rank-shift-status"></canvas>
+          <canvas data-rank-shift-canvas class="block w-full rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset" tabindex="0" role="img" aria-label="Rank changes with distances in kilometers to the left of geographic ranks and right of embedding ranks. Use arrow keys to inspect a station and Enter to listen." aria-describedby="rank-shift-status"></canvas>
         {{ collapsible_content_close() }}
       {{ collapsible_close() }}
       {% endif %}

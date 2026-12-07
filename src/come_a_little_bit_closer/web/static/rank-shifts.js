@@ -17,8 +17,9 @@ export function createRankShifts(panel, geographic, embedding, { colorFor, onFoc
   });
   const hasOutside = shifts.some(({ from, to }) => !from || !to);
   const height = hasOutside ? outsideY + 17 : rankY(count) + 12;
-  const left = 22;
-  let width = 0, right = 0, activeId = null;
+  const formatDistance = (station) => `${station.distance_km.toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} km`;
+  const geographicDistances = geographic.map(formatDistance), embeddingDistances = embedding.map(formatDistance);
+  let width = 0, left = 0, right = 0, activeId = null;
   canvas.style.height = `${height}px`;
 
   function route(shift, highlighted) {
@@ -44,7 +45,6 @@ export function createRankShifts(panel, geographic, embedding, { colorFor, onFoc
   function render() {
     if (!panel.open || !canvas.clientWidth) return;
     width = canvas.clientWidth;
-    right = width - left;
     const resolution = Math.min(window.devicePixelRatio || 1, 2);
     const pixelWidth = Math.round(width * resolution), pixelHeight = Math.round(height * resolution);
     if (canvas.width !== pixelWidth || canvas.height !== pixelHeight) {
@@ -54,13 +54,20 @@ export function createRankShifts(panel, geographic, embedding, { colorFor, onFoc
     context.setTransform(resolution, 0, 0, resolution, 0, 0);
     context.clearRect(0, 0, width, height);
     context.globalAlpha = 1;
-    context.font = "10px Inter, system-ui, sans-serif";
+    context.font = `${width < 300 ? 9 : 10}px Inter, system-ui, sans-serif`;
+    const rankWidth = context.measureText(String(count)).width;
+    const geographicWidth = Math.max(0, ...geographicDistances.map((text) => context.measureText(text).width));
+    const embeddingWidth = Math.max(0, ...embeddingDistances.map((text) => context.measureText(text).width));
+    left = geographicWidth + rankWidth + 18;
+    right = width - embeddingWidth - rankWidth - 18;
     context.textBaseline = "middle";
     context.fillStyle = theme.getPropertyValue("--muted-foreground").trim();
     for (let rank = 1; rank <= count; rank++) {
       if (spacing < 12 && rank !== 1 && rank !== count && rank % 5 !== 0) continue;
       context.textAlign = "right"; context.fillText(String(rank), left - 7, rankY(rank));
+      if (geographicDistances[rank - 1]) context.fillText(geographicDistances[rank - 1], left - rankWidth - 15, rankY(rank));
       context.textAlign = "left"; context.fillText(String(rank), right + 7, rankY(rank));
+      if (embeddingDistances[rank - 1]) context.fillText(embeddingDistances[rank - 1], right + rankWidth + 15, rankY(rank));
     }
     if (hasOutside) {
       context.beginPath(); context.moveTo(left, outsideY); context.lineTo(right, outsideY);
@@ -81,7 +88,7 @@ export function createRankShifts(panel, geographic, embedding, { colorFor, onFoc
     activeId = stationId;
     const shift = shifts.find((entry) => entry.stationId === stationId);
     status.textContent = shift
-      ? `${shift.station.name} · geographic ${shift.from ? `#${shift.from}` : "outside list"} → embedding ${shift.to ? `#${shift.to}` : "outside list"}`
+      ? `${shift.station.name} · ${formatDistance(shift.station)} from origin · geographic ${shift.from ? `#${shift.from}` : "outside list"} → embedding ${shift.to ? `#${shift.to}` : "outside list"}`
       : instruction;
     render();
   }
