@@ -355,7 +355,8 @@ def test_genre_constraint_excludes_nearer_wrong_genre_and_audits_raw_model(
         ).text
         assert "From query: rock" in fragment
         assert "Unfiltered genre match" in fragment
-        assert "Distance from origin by rank" in fragment
+        assert "Distance from origin by rank" not in fragment
+        assert "Rank changes with distances in kilometers" in fragment
 
 
 @pytest.mark.usefixtures("learned_cache")

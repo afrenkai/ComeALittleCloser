@@ -1,0 +1,23 @@
+{
+  "purpose": "Native all-layer feature acquisition only. This current GeoNames snapshot can overlap historical held-out cities; no geographic scores, probes, layer selection, or new confirmatory claims are produced. Follow-up scoring requires a documented development-only or genuinely fresh held-out cohort.",
+  "model_ids": ["qwen3", "e5", "bge-m3"],
+  "archive_path": "data/raw/local-layers-v1/cities15000.zip",
+  "country_info_path": "data/raw/local-layers-v1/countryInfo.txt",
+  "source_urls": {
+    "data/raw/local-layers-v1/cities15000.zip": "https://download.geonames.org/export/dump/cities15000.zip",
+    "data/raw/local-layers-v1/countryInfo.txt": "https://download.geonames.org/export/dump/countryInfo.txt"
+  },
+  "source_sha256": {
+    "data/raw/local-layers-v1/cities15000.zip": "bbd1ce7d95df61a4e08dfeb1c17c5f52801639831f2e3f62e0c5885f565782a3",
+    "data/raw/local-layers-v1/countryInfo.txt": "79f8f59ea01cbb40438bf1856dd6c2ff201f03f8fc72d0530b2646aaf603ef04"
+  },
+  "sample_size": 10000,
+  "sample_seed": 20261212,
+  "conditions": ["name", "name-country"],
+  "device": "mps",
+  "max_length": 64,
+  "batch_size": 32,
+  "chunk_size": 256,
+  "minimum_parity_cosine": 0.99999,
+  "output_directory": "outputs/local-layers-v1"
+}

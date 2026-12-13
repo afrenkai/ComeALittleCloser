@@ -1,0 +1,594 @@
+{
+  "small": {
+    "qwen3": {
+      "model_id": "qwen3",
+      "checkpoint": "Qwen/Qwen3-Embedding-0.6B",
+      "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+      "plan_sha256": "06431c7c887992b3c88842124d2aea1f1a5892c7bc6b11cbc780108c66393d41",
+      "sources": {
+        "experiments/local-layer-pilot-v1.json": "06431c7c887992b3c88842124d2aea1f1a5892c7bc6b11cbc780108c66393d41",
+        "outputs/regional-audit-v1/origins.json": "f9210f0e500e1e69d00bf822a0bcd51632545271a6c9a73b24913aecce435689",
+        "outputs/local-layer-pilot-v1/texts.json": "079b13f4e26a1d792031171d6363911894a9a2b027108897ba55c18e0256b002",
+        "/Users/nathanchen/Documents/ComeALittleCloser/src/come_a_little_bit_closer/evaluation/layer_pilot.py": "be9279781c5b7b6ccbff37fc1cc43434a581df3eafcde0a6fb8fdc1c2eee07d9",
+        "/Users/nathanchen/Documents/ComeALittleCloser/src/come_a_little_bit_closer/evaluation/layer_pilot_schemas.py": "b706e37ccacf61c8edaa9cded1b821548e9c44c1f2023fb313728a4996e6825c",
+        "src/come_a_little_bit_closer/models/hidden_states.py": "eb6b510141934fa3620d34a966dd71d506270ed9b909d5718cadc36721990daf"
+      },
+      "versions": {
+        "torch": "2.14.1",
+        "transformers": "5.20.1",
+        "sentence_transformers": "6.1.0"
+      },
+      "started_at": "2026-12-12T20:52:56.146399+00:00",
+      "completed_at": "2026-12-12T20:53:01.197639+00:00",
+      "device": "mps",
+      "item_count": 96,
+      "input_description": "48 previously observed cities, name and name-country; unprefixed engineering sample, not a held-out geographic test",
+      "input_max_tokens": 7,
+      "layers_including_input": 29,
+      "hidden_dimensions": 1024,
+      "native_pooling": "lasttoken",
+      "native_model_load_seconds": 1.2101007080636919,
+      "timings": [
+        {
+          "batch_size": 8,
+          "seconds": [
+            0.4045380409806967,
+            0.2967460418585688,
+            0.29463308304548264
+          ],
+          "median_seconds": 0.2967460418585688,
+          "items_per_second": 323.5089485903042
+        },
+        {
+          "batch_size": 16,
+          "seconds": [
+            0.25792858307249844,
+            0.17258016695268452,
+            0.17270770808681846
+          ],
+          "median_seconds": 0.17270770808681846,
+          "items_per_second": 555.8524345175246
+        },
+        {
+          "batch_size": 32,
+          "seconds": [
+            0.15637858398258686,
+            0.11633104202337563,
+            0.11660987511277199
+          ],
+          "median_seconds": 0.11660987511277199,
+          "items_per_second": 823.2578922424843
+        }
+      ],
+      "memory": {
+        "sampled_peak_mps_allocated_bytes": 2444513280,
+        "sampled_peak_mps_driver_bytes": 3568467968,
+        "process_peak_rss_bytes": 4338171904,
+        "recommended_mps_bytes": 40200896512,
+        "poll_seconds": 0.05
+      },
+      "native_pipeline_parity": {
+        "minimum_cosine": 0.999999999995134,
+        "mean_cosine": 0.9999999999976698,
+        "maximum_absolute_difference": 4.4713896677796294e-07
+      },
+      "stored_float16_parity": {
+        "minimum_cosine": 0.9999999752017003,
+        "mean_cosine": 0.9999999785486527,
+        "maximum_absolute_difference": 4.5338055944588174e-05
+      },
+      "cpu_mps_parity": {
+        "minimum_cosine": 0.9999999999974375,
+        "mean_cosine": 0.9999999999979772,
+        "maximum_absolute_difference": 3.3738497626223385e-07
+      },
+      "native_parity_passed": true,
+      "legacy_research_extraction_seconds": 0.3837558338418603,
+      "legacy_pooling_parity": {
+        "mean": {
+          "minimum_cosine": 0.41413278916960894,
+          "mean_cosine": 0.6696684844804731,
+          "maximum_absolute_difference": 0.24389133096299143
+        },
+        "last": {
+          "minimum_cosine": 0.9999999752177209,
+          "mean_cosine": 0.9999999785429502,
+          "maximum_absolute_difference": 4.5450209312361545e-05
+        }
+      },
+      "projected_extraction_seconds": {
+        "6000": 7.288117194548249,
+        "10000": 12.146861990913749
+      },
+      "projected_float16_bytes": {
+        "6000": 356352000,
+        "10000": 593920000
+      }
+    },
+    "e5": {
+      "model_id": "e5",
+      "checkpoint": "intfloat/multilingual-e5-base",
+      "revision": "d128750597153bb5987e10b1c3493a34e5a4502a",
+      "plan_sha256": "06431c7c887992b3c88842124d2aea1f1a5892c7bc6b11cbc780108c66393d41",
+      "sources": {
+        "experiments/local-layer-pilot-v1.json": "06431c7c887992b3c88842124d2aea1f1a5892c7bc6b11cbc780108c66393d41",
+        "outputs/regional-audit-v1/origins.json": "f9210f0e500e1e69d00bf822a0bcd51632545271a6c9a73b24913aecce435689",
+        "outputs/local-layer-pilot-v1/texts.json": "079b13f4e26a1d792031171d6363911894a9a2b027108897ba55c18e0256b002",
+        "/Users/nathanchen/Documents/ComeALittleCloser/src/come_a_little_bit_closer/evaluation/layer_pilot.py": "be9279781c5b7b6ccbff37fc1cc43434a581df3eafcde0a6fb8fdc1c2eee07d9",
+        "/Users/nathanchen/Documents/ComeALittleCloser/src/come_a_little_bit_closer/evaluation/layer_pilot_schemas.py": "b706e37ccacf61c8edaa9cded1b821548e9c44c1f2023fb313728a4996e6825c",
+        "src/come_a_little_bit_closer/models/hidden_states.py": "eb6b510141934fa3620d34a966dd71d506270ed9b909d5718cadc36721990daf"
+      },
+      "versions": {
+        "torch": "2.14.1",
+        "transformers": "5.20.1",
+        "sentence_transformers": "6.1.0"
+      },
+      "started_at": "2026-12-12T20:53:22.416985+00:00",
+      "completed_at": "2026-12-12T20:53:25.582205+00:00",
+      "device": "mps",
+      "item_count": 96,
+      "input_description": "48 previously observed cities, name and name-country; unprefixed engineering sample, not a held-out geographic test",
+      "input_max_tokens": 9,
+      "layers_including_input": 13,
+      "hidden_dimensions": 768,
+      "native_pooling": "mean",
+      "native_model_load_seconds": 0.9914908339269459,
+      "timings": [
+        {
+          "batch_size": 8,
+          "seconds": [
+            0.1742635420523584,
+            0.11683183396235108,
+            0.1147531250026077
+          ],
+          "median_seconds": 0.11683183396235108,
+          "items_per_second": 821.693854698334
+        },
+        {
+          "batch_size": 16,
+          "seconds": [
+            0.14255379186943173,
+            0.06248695799149573,
+            0.0619762500282377
+          ],
+          "median_seconds": 0.06248695799149573,
+          "items_per_second": 1536.3205872986373
+        },
+        {
+          "batch_size": 32,
+          "seconds": [
+            0.07935712486505508,
+            0.037241291953250766,
+            0.038254457991570234
+          ],
+          "median_seconds": 0.038254457991570234,
+          "items_per_second": 2509.511441023543
+        }
+      ],
+      "memory": {
+        "sampled_peak_mps_allocated_bytes": 1133230080,
+        "sampled_peak_mps_driver_bytes": 1542586368,
+        "process_peak_rss_bytes": 1549090816,
+        "recommended_mps_bytes": 40200896512,
+        "poll_seconds": 0.05
+      },
+      "native_pipeline_parity": {
+        "minimum_cosine": 0.9999999999988506,
+        "mean_cosine": 0.9999999999997851,
+        "maximum_absolute_difference": 1.954097261433474e-07
+      },
+      "stored_float16_parity": {
+        "minimum_cosine": 0.9999999748267565,
+        "mean_cosine": 0.9999999787877828,
+        "maximum_absolute_difference": 6.753056626537801e-05
+      },
+      "cpu_mps_parity": {
+        "minimum_cosine": 0.999999999997577,
+        "mean_cosine": 0.9999999999982174,
+        "maximum_absolute_difference": 3.2602068639198123e-07
+      },
+      "native_parity_passed": true,
+      "legacy_research_extraction_seconds": 0.1274831248447299,
+      "legacy_pooling_parity": {
+        "mean": {
+          "minimum_cosine": 0.9479929154712969,
+          "mean_cosine": 0.9807241086514299,
+          "maximum_absolute_difference": 0.10961785901107189
+        }
+      },
+      "projected_extraction_seconds": {
+        "6000": 2.3909036244731396,
+        "10000": 3.9848393741218997
+      },
+      "projected_float16_bytes": {
+        "6000": 119808000,
+        "10000": 199680000
+      }
+    },
+    "bge-m3": {
+      "model_id": "bge-m3",
+      "checkpoint": "BAAI/bge-m3",
+      "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+      "plan_sha256": "06431c7c887992b3c88842124d2aea1f1a5892c7bc6b11cbc780108c66393d41",
+      "sources": {
+        "experiments/local-layer-pilot-v1.json": "06431c7c887992b3c88842124d2aea1f1a5892c7bc6b11cbc780108c66393d41",
+        "outputs/regional-audit-v1/origins.json": "f9210f0e500e1e69d00bf822a0bcd51632545271a6c9a73b24913aecce435689",
+        "outputs/local-layer-pilot-v1/texts.json": "079b13f4e26a1d792031171d6363911894a9a2b027108897ba55c18e0256b002",
+        "/Users/nathanchen/Documents/ComeALittleCloser/src/come_a_little_bit_closer/evaluation/layer_pilot.py": "be9279781c5b7b6ccbff37fc1cc43434a581df3eafcde0a6fb8fdc1c2eee07d9",
+        "/Users/nathanchen/Documents/ComeALittleCloser/src/come_a_little_bit_closer/evaluation/layer_pilot_schemas.py": "b706e37ccacf61c8edaa9cded1b821548e9c44c1f2023fb313728a4996e6825c",
+        "src/come_a_little_bit_closer/models/hidden_states.py": "eb6b510141934fa3620d34a966dd71d506270ed9b909d5718cadc36721990daf"
+      },
+      "versions": {
+        "torch": "2.14.1",
+        "transformers": "5.20.1",
+        "sentence_transformers": "6.1.0"
+      },
+      "started_at": "2026-12-12T20:53:27.856076+00:00",
+      "completed_at": "2026-12-12T20:53:32.383095+00:00",
+      "device": "mps",
+      "item_count": 96,
+      "input_description": "48 previously observed cities, name and name-country; unprefixed engineering sample, not a held-out geographic test",
+      "input_max_tokens": 9,
+      "layers_including_input": 25,
+      "hidden_dimensions": 1024,
+      "native_pooling": "cls",
+      "native_model_load_seconds": 1.6021118750795722,
+      "timings": [
+        {
+          "batch_size": 8,
+          "seconds": [
+            0.18799583287909627,
+            0.15915450011380017,
+            0.15908920881338418
+          ],
+          "median_seconds": 0.15915450011380017,
+          "items_per_second": 603.1874683490392
+        },
+        {
+          "batch_size": 16,
+          "seconds": [
+            0.1136614999268204,
+            0.09414987498894334,
+            0.09383449982851744
+          ],
+          "median_seconds": 0.09414987498894334,
+          "items_per_second": 1019.650849364101
+        },
+        {
+          "batch_size": 32,
+          "seconds": [
+            0.07884441711939871,
+            0.06516449991613626,
+            0.06577033293433487
+          ],
+          "median_seconds": 0.06577033293433487,
+          "items_per_second": 1459.6246623207219
+        }
+      ],
+      "memory": {
+        "sampled_peak_mps_allocated_bytes": 2332025344,
+        "sampled_peak_mps_driver_bytes": 3257597952,
+        "process_peak_rss_bytes": 2294054912,
+        "recommended_mps_bytes": 40200896512,
+        "poll_seconds": 0.05
+      },
+      "native_pipeline_parity": {
+        "minimum_cosine": 0.9999999999987568,
+        "mean_cosine": 0.999999999999679,
+        "maximum_absolute_difference": 1.81564295532316e-07
+      },
+      "stored_float16_parity": {
+        "minimum_cosine": 0.9999999758357632,
+        "mean_cosine": 0.9999999789245072,
+        "maximum_absolute_difference": 7.142340075316778e-05
+      },
+      "cpu_mps_parity": {
+        "minimum_cosine": 0.9999999999966769,
+        "mean_cosine": 0.999999999997623,
+        "maximum_absolute_difference": 3.9641810370416586e-07
+      },
+      "native_parity_passed": true,
+      "legacy_research_extraction_seconds": 0.25050587486475706,
+      "legacy_pooling_parity": {
+        "mean": {
+          "minimum_cosine": 0.658759971620321,
+          "mean_cosine": 0.7134306842283102,
+          "maximum_absolute_difference": 0.5254778319062405
+        }
+      },
+      "projected_extraction_seconds": {
+        "6000": 4.11064580839593,
+        "10000": 6.85107634732655
+      },
+      "projected_float16_bytes": {
+        "6000": 307200000,
+        "10000": 512000000
+      }
+    }
+  },
+  "scaling": {
+    "qwen3": {
+      "model_id": "qwen3",
+      "checkpoint": "Qwen/Qwen3-Embedding-0.6B",
+      "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+      "plan_sha256": "90ffe4ccd5e5f44dfef4ec9aae10e74b35f2f19bb0f03a19b03d58b9fd3932b9",
+      "sources": {
+        "experiments/local-layer-pilot-scale-v1.json": "90ffe4ccd5e5f44dfef4ec9aae10e74b35f2f19bb0f03a19b03d58b9fd3932b9",
+        "outputs/regional-audit-v1/origins.json": "f9210f0e500e1e69d00bf822a0bcd51632545271a6c9a73b24913aecce435689",
+        "outputs/local-layer-pilot-scale-v1/texts.json": "5bbbc24713235bd8809beeec7ffc24633dcfc9aa28007cce3f96329d81d056f1",
+        "/Users/nathanchen/Documents/ComeALittleCloser/src/come_a_little_bit_closer/evaluation/layer_pilot.py": "477ae13075c70f4734c2c9994a466d065d7c36b48b12b0f4f27caa80a6ef72cb",
+        "/Users/nathanchen/Documents/ComeALittleCloser/src/come_a_little_bit_closer/evaluation/layer_pilot_schemas.py": "9f24274143a595f40d4fec5fb291498e0f689568d1d812f3382999fa0e3a22b7",
+        "src/come_a_little_bit_closer/models/hidden_states.py": "eb6b510141934fa3620d34a966dd71d506270ed9b909d5718cadc36721990daf"
+      },
+      "versions": {
+        "torch": "2.14.1",
+        "transformers": "5.20.1",
+        "sentence_transformers": "6.1.0"
+      },
+      "started_at": "2026-12-12T20:54:21.664064+00:00",
+      "completed_at": "2026-12-12T20:54:32.350277+00:00",
+      "device": "mps",
+      "item_count": 1536,
+      "input_description": "96 unique name/name-country strings from 48 previously observed cities, repeated 16 times; unprefixed engineering workload, not a held-out geographic test",
+      "input_max_tokens": 7,
+      "layers_including_input": 29,
+      "hidden_dimensions": 1024,
+      "native_pooling": "lasttoken",
+      "native_model_load_seconds": 0.7190822497941554,
+      "timings": [
+        {
+          "batch_size": 32,
+          "seconds": [
+            1.8731036249082536,
+            1.757324167061597,
+            1.7511059588287026
+          ],
+          "median_seconds": 1.757324167061597,
+          "items_per_second": 874.0561524105875
+        }
+      ],
+      "memory": {
+        "sampled_peak_mps_allocated_bytes": 2529306624,
+        "sampled_peak_mps_driver_bytes": 2995470336,
+        "process_peak_rss_bytes": 4613406720,
+        "recommended_mps_bytes": 40200896512,
+        "poll_seconds": 0.05
+      },
+      "native_pipeline_parity": {
+        "minimum_cosine": 0.9999999999999997,
+        "mean_cosine": 1.0,
+        "maximum_absolute_difference": 4.23065657506605e-09
+      },
+      "stored_float16_parity": {
+        "minimum_cosine": 0.9999999752017003,
+        "mean_cosine": 0.9999999785486527,
+        "maximum_absolute_difference": 4.5338055944588174e-05
+      },
+      "cpu_mps_parity": {
+        "minimum_cosine": 0.9999999999974375,
+        "mean_cosine": 0.9999999999979772,
+        "maximum_absolute_difference": 3.3738497626223385e-07
+      },
+      "native_parity_passed": true,
+      "legacy_research_extraction_seconds": 2.1451082499697804,
+      "legacy_pooling_parity": {
+        "mean": {
+          "minimum_cosine": 0.41413278916960894,
+          "mean_cosine": 0.6696683791524233,
+          "maximum_absolute_difference": 0.24389122710978478
+        },
+        "last": {
+          "minimum_cosine": 0.9999999752017003,
+          "mean_cosine": 0.9999999785486527,
+          "maximum_absolute_difference": 4.5338055944588174e-05
+        }
+      },
+      "projected_extraction_seconds": {
+        "6000": 6.864547527584364,
+        "10000": 11.44091254597394
+      },
+      "projected_float16_bytes": {
+        "6000": 356352000,
+        "10000": 593920000
+      }
+    },
+    "e5": {
+      "model_id": "e5",
+      "checkpoint": "intfloat/multilingual-e5-base",
+      "revision": "d128750597153bb5987e10b1c3493a34e5a4502a",
+      "plan_sha256": "90ffe4ccd5e5f44dfef4ec9aae10e74b35f2f19bb0f03a19b03d58b9fd3932b9",
+      "sources": {
+        "experiments/local-layer-pilot-scale-v1.json": "90ffe4ccd5e5f44dfef4ec9aae10e74b35f2f19bb0f03a19b03d58b9fd3932b9",
+        "outputs/regional-audit-v1/origins.json": "f9210f0e500e1e69d00bf822a0bcd51632545271a6c9a73b24913aecce435689",
+        "outputs/local-layer-pilot-scale-v1/texts.json": "5bbbc24713235bd8809beeec7ffc24633dcfc9aa28007cce3f96329d81d056f1",
+        "/Users/nathanchen/Documents/ComeALittleCloser/src/come_a_little_bit_closer/evaluation/layer_pilot.py": "477ae13075c70f4734c2c9994a466d065d7c36b48b12b0f4f27caa80a6ef72cb",
+        "/Users/nathanchen/Documents/ComeALittleCloser/src/come_a_little_bit_closer/evaluation/layer_pilot_schemas.py": "9f24274143a595f40d4fec5fb291498e0f689568d1d812f3382999fa0e3a22b7",
+        "src/come_a_little_bit_closer/models/hidden_states.py": "eb6b510141934fa3620d34a966dd71d506270ed9b909d5718cadc36721990daf"
+      },
+      "versions": {
+        "torch": "2.14.1",
+        "transformers": "5.20.1",
+        "sentence_transformers": "6.1.0"
+      },
+      "started_at": "2026-12-12T20:54:34.638048+00:00",
+      "completed_at": "2026-12-12T20:54:39.524100+00:00",
+      "device": "mps",
+      "item_count": 1536,
+      "input_description": "96 unique name/name-country strings from 48 previously observed cities, repeated 16 times; unprefixed engineering workload, not a held-out geographic test",
+      "input_max_tokens": 9,
+      "layers_including_input": 13,
+      "hidden_dimensions": 768,
+      "native_pooling": "mean",
+      "native_model_load_seconds": 0.9901217499282211,
+      "timings": [
+        {
+          "batch_size": 32,
+          "seconds": [
+            0.6204390830826014,
+            0.5735226247925311,
+            0.5734810000285506
+          ],
+          "median_seconds": 0.5735226247925311,
+          "items_per_second": 2678.185538984866
+        }
+      ],
+      "memory": {
+        "sampled_peak_mps_allocated_bytes": 1141092864,
+        "sampled_peak_mps_driver_bytes": 1542586368,
+        "process_peak_rss_bytes": 1649147904,
+        "recommended_mps_bytes": 40200896512,
+        "poll_seconds": 0.05
+      },
+      "native_pipeline_parity": {
+        "minimum_cosine": 0.9999999999994912,
+        "mean_cosine": 0.9999999999999956,
+        "maximum_absolute_difference": 1.1527581809944731e-07
+      },
+      "stored_float16_parity": {
+        "minimum_cosine": 0.9999999748267565,
+        "mean_cosine": 0.9999999787880022,
+        "maximum_absolute_difference": 6.753056626537801e-05
+      },
+      "cpu_mps_parity": {
+        "minimum_cosine": 0.999999999997577,
+        "mean_cosine": 0.9999999999982174,
+        "maximum_absolute_difference": 3.2602068639198123e-07
+      },
+      "native_parity_passed": true,
+      "legacy_research_extraction_seconds": 0.5975970840081573,
+      "legacy_pooling_parity": {
+        "mean": {
+          "minimum_cosine": 0.9479929154712969,
+          "mean_cosine": 0.9807240933810676,
+          "maximum_absolute_difference": 0.10961785901107189
+        }
+      },
+      "projected_extraction_seconds": {
+        "6000": 2.2403227530958247,
+        "10000": 3.733871255159708
+      },
+      "projected_float16_bytes": {
+        "6000": 119808000,
+        "10000": 199680000
+      }
+    },
+    "bge-m3": {
+      "model_id": "bge-m3",
+      "checkpoint": "BAAI/bge-m3",
+      "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+      "plan_sha256": "90ffe4ccd5e5f44dfef4ec9aae10e74b35f2f19bb0f03a19b03d58b9fd3932b9",
+      "sources": {
+        "experiments/local-layer-pilot-scale-v1.json": "90ffe4ccd5e5f44dfef4ec9aae10e74b35f2f19bb0f03a19b03d58b9fd3932b9",
+        "outputs/regional-audit-v1/origins.json": "f9210f0e500e1e69d00bf822a0bcd51632545271a6c9a73b24913aecce435689",
+        "outputs/local-layer-pilot-scale-v1/texts.json": "5bbbc24713235bd8809beeec7ffc24633dcfc9aa28007cce3f96329d81d056f1",
+        "/Users/nathanchen/Documents/ComeALittleCloser/src/come_a_little_bit_closer/evaluation/layer_pilot.py": "477ae13075c70f4734c2c9994a466d065d7c36b48b12b0f4f27caa80a6ef72cb",
+        "/Users/nathanchen/Documents/ComeALittleCloser/src/come_a_little_bit_closer/evaluation/layer_pilot_schemas.py": "9f24274143a595f40d4fec5fb291498e0f689568d1d812f3382999fa0e3a22b7",
+        "src/come_a_little_bit_closer/models/hidden_states.py": "eb6b510141934fa3620d34a966dd71d506270ed9b909d5718cadc36721990daf"
+      },
+      "versions": {
+        "torch": "2.14.1",
+        "transformers": "5.20.1",
+        "sentence_transformers": "6.1.0"
+      },
+      "started_at": "2026-12-12T20:54:41.855439+00:00",
+      "completed_at": "2026-12-12T20:54:49.640035+00:00",
+      "device": "mps",
+      "item_count": 1536,
+      "input_description": "96 unique name/name-country strings from 48 previously observed cities, repeated 16 times; unprefixed engineering workload, not a held-out geographic test",
+      "input_max_tokens": 9,
+      "layers_including_input": 25,
+      "hidden_dimensions": 1024,
+      "native_pooling": "cls",
+      "native_model_load_seconds": 1.0948391251731664,
+      "timings": [
+        {
+          "batch_size": 32,
+          "seconds": [
+            0.9926338749937713,
+            0.968111792113632,
+            0.9582214578986168
+          ],
+          "median_seconds": 0.968111792113632,
+          "items_per_second": 1586.5936274224332
+        }
+      ],
+      "memory": {
+        "sampled_peak_mps_allocated_bytes": 2333074944,
+        "sampled_peak_mps_driver_bytes": 3265986560,
+        "process_peak_rss_bytes": 2778742784,
+        "recommended_mps_bytes": 40200896512,
+        "poll_seconds": 0.05
+      },
+      "native_pipeline_parity": {
+        "minimum_cosine": 0.9999999999993978,
+        "mean_cosine": 0.9999999999999938,
+        "maximum_absolute_difference": 1.4037659953674772e-07
+      },
+      "stored_float16_parity": {
+        "minimum_cosine": 0.9999999758357632,
+        "mean_cosine": 0.9999999789242661,
+        "maximum_absolute_difference": 7.121915641894461e-05
+      },
+      "cpu_mps_parity": {
+        "minimum_cosine": 0.9999999999966769,
+        "mean_cosine": 0.999999999997623,
+        "maximum_absolute_difference": 3.9641810370416586e-07
+      },
+      "native_parity_passed": true,
+      "legacy_research_extraction_seconds": 1.2733597089536488,
+      "legacy_pooling_parity": {
+        "mean": {
+          "minimum_cosine": 0.658759971620321,
+          "mean_cosine": 0.713430698114676,
+          "maximum_absolute_difference": 0.5254777958740978
+        }
+      },
+      "projected_extraction_seconds": {
+        "6000": 3.781686687943875,
+        "10000": 6.302811146573125
+      },
+      "projected_float16_bytes": {
+        "6000": 307200000,
+        "10000": 512000000
+      }
+    }
+  },
+  "summary": [
+    {
+      "model": "qwen3",
+      "pooling": "lasttoken",
+      "layers_including_input": 29,
+      "strings_per_second": 874.0561524105875,
+      "mps_driver_GiB": 2.7897491455078125,
+      "process_rss_GiB": 4.29656982421875,
+      "minimum_native_cosine": 0.9999999999999997,
+      "minimum_cpu_mps_cosine": 0.9999999999974375,
+      "extraction_seconds_10000_strings": 11.44091254597394,
+      "float16_GiB_10000_strings": 0.553131103515625
+    },
+    {
+      "model": "e5",
+      "pooling": "mean",
+      "layers_including_input": 13,
+      "strings_per_second": 2678.185538984866,
+      "mps_driver_GiB": 1.4366455078125,
+      "process_rss_GiB": 1.535888671875,
+      "minimum_native_cosine": 0.9999999999994912,
+      "minimum_cpu_mps_cosine": 0.999999999997577,
+      "extraction_seconds_10000_strings": 3.733871255159708,
+      "float16_GiB_10000_strings": 0.18596649169921875
+    },
+    {
+      "model": "bge-m3",
+      "pooling": "cls",
+      "layers_including_input": 25,
+      "strings_per_second": 1586.5936274224332,
+      "mps_driver_GiB": 3.04168701171875,
+      "process_rss_GiB": 2.5879058837890625,
+      "minimum_native_cosine": 0.9999999999993978,
+      "minimum_cpu_mps_cosine": 0.9999999999966769,
+      "extraction_seconds_10000_strings": 6.302811146573125,
+      "float16_GiB_10000_strings": 0.476837158203125
+    }
+  ]
+}

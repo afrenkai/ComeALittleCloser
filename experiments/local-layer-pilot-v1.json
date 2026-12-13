@@ -1,0 +1,16 @@
+{
+  "purpose": "Engineering-only local extraction, native-pooling parity and resource pilot; no geographic performance or held-out claims",
+  "origins_path": "outputs/regional-audit-v1/origins.json",
+  "model_ids": ["qwen3", "e5", "bge-m3"],
+  "layer_model_ids": {"qwen3": "qwen3-0.6b-embedding", "e5": "e5-base", "bge-m3": "bge-m3"},
+  "device": "mps",
+  "max_length": 64,
+  "batch_sizes": [8, 16, 32],
+  "repeats": 3,
+  "warmup_items": 8,
+  "parity_items": 8,
+  "minimum_parity_cosine": 0.99999,
+  "memory_poll_seconds": 0.05,
+  "projected_items": [6000, 10000],
+  "output_directory": "outputs/local-layer-pilot-v1"
+}

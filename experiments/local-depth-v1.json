@@ -1,0 +1,31 @@
+{
+  "experiment_id": "local-depth-v1",
+  "model_ids": ["qwen3", "e5", "bge-m3"],
+  "conditions": ["name", "name-country"],
+  "regimes": ["new-places", "new-blocks"],
+  "training_plan": "experiments/local-layers-v1.json",
+  "fresh_plan": "experiments/local-fresh-extract-v1.json",
+  "cohort_evidence": "outputs/local-fresh-v1/cohort.json",
+  "output_directory": "outputs/local-depth-v1",
+  "neighbors": 10, "minimum_training_country": 10,
+  "fresh_tuning_fraction": 0.4,
+  "split_seeds": [20261212],
+  "ridge_alphas": [0.01, 0.1, 1, 10, 100, 1000],
+  "block_degrees": 10, "train_fraction": 0.6, "validation_fraction": 0.2,
+  "bootstrap_replicates": 5000, "bootstrap_seed": 20261214,
+  "family_alpha": 0.05, "simultaneous_families": 24,
+  "sustained_layers": 3,
+  "tie_tolerance": 1e-12,
+  "metric_names": ["residual_gain_km", "sphere_gain_km", "permuted_residual_gain_km", "cosine_gain", "centered_cosine_gain", "oracle_gain"],
+  "limitations": [
+    "No base-model pairs, larger models, instruction conditions, or alternate poolings; causal effects of retrieval training are not identified.",
+    "Training uses existing 10000 larger places; tuning and audit use a new smaller-place population band, so this is cross-population generalization.",
+    "Freshness relies on stable pre-experiment GeoNames modification dates, ordinary PPL status, and reference exclusions; original historical archives/manifests are unavailable for direct identity comparison.",
+    "One fixed partition seed; spatial-block bootstrap intervals measure geographic-block variation, not all split or training randomness.",
+    "Country eligibility requires at least 10 training places; evaluated coverage differs by split and is reported.",
+    "Unprefixed place names; final vectors use native pooling and normalization, but application query prompts are not evaluated.",
+    "The full layer curves are prespecified descriptive audit outputs. Peak layers and ridge penalties are selected on tuning places only.",
+    "Primary uncertainty covers residual-probe gain and cosine-neighbor gain across all layers with max-deviation block bootstrap plus Bonferroni over 24 model/condition/regime/metric families. Other metrics have descriptive pointwise intervals.",
+    "A detectable decline in these measurements does not establish erasure of all geographic information. Absence of significant improvement is not evidence of absence."
+  ]
+}

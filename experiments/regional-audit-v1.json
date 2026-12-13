@@ -1,0 +1,394 @@
+{
+  "run_id": "regional-audit-v1-20261211",
+  "status": "exploratory descriptive audit; no new held-out claim and no frozen final-mode rerun",
+  "model_ids": [
+    "qwen3",
+    "bge-m3",
+    "e5",
+    "embeddinggemma",
+    "clap"
+  ],
+  "genres": [
+    "rock",
+    "pop",
+    "jazz",
+    "classical"
+  ],
+  "origins": [
+    {
+      "city": "Philadelphia",
+      "country": "United States",
+      "country_code": "US",
+      "group": "Western",
+      "region": "North America"
+    },
+    {
+      "city": "Seattle",
+      "country": "United States",
+      "country_code": "US",
+      "group": "Western",
+      "region": "North America"
+    },
+    {
+      "city": "Montreal",
+      "country": "Canada",
+      "country_code": "CA",
+      "group": "Western",
+      "region": "North America"
+    },
+    {
+      "city": "Vancouver",
+      "country": "Canada",
+      "country_code": "CA",
+      "group": "Western",
+      "region": "North America"
+    },
+    {
+      "city": "Manchester",
+      "country": "United Kingdom",
+      "country_code": "GB",
+      "group": "Western",
+      "region": "Europe"
+    },
+    {
+      "city": "Glasgow",
+      "country": "United Kingdom",
+      "country_code": "GB",
+      "group": "Western",
+      "region": "Europe"
+    },
+    {
+      "city": "Lyon",
+      "country": "France",
+      "country_code": "FR",
+      "group": "Western",
+      "region": "Europe"
+    },
+    {
+      "city": "Marseille",
+      "country": "France",
+      "country_code": "FR",
+      "group": "Western",
+      "region": "Europe"
+    },
+    {
+      "city": "Hamburg",
+      "country": "Germany",
+      "country_code": "DE",
+      "group": "Western",
+      "region": "Europe"
+    },
+    {
+      "city": "Cologne",
+      "country": "Germany",
+      "country_code": "DE",
+      "group": "Western",
+      "region": "Europe"
+    },
+    {
+      "city": "Bologna",
+      "country": "Italy",
+      "country_code": "IT",
+      "group": "Western",
+      "region": "Europe"
+    },
+    {
+      "city": "Naples",
+      "country": "Italy",
+      "country_code": "IT",
+      "group": "Western",
+      "region": "Europe"
+    },
+    {
+      "city": "Valencia",
+      "country": "Spain",
+      "country_code": "ES",
+      "group": "Western",
+      "region": "Europe"
+    },
+    {
+      "city": "Zaragoza",
+      "country": "Spain",
+      "country_code": "ES",
+      "group": "Western",
+      "region": "Europe"
+    },
+    {
+      "city": "Utrecht",
+      "country": "Netherlands",
+      "country_code": "NL",
+      "group": "Western",
+      "region": "Europe"
+    },
+    {
+      "city": "Rotterdam",
+      "country": "Netherlands",
+      "country_code": "NL",
+      "group": "Western",
+      "region": "Europe"
+    },
+    {
+      "city": "Gothenburg",
+      "country": "Sweden",
+      "country_code": "SE",
+      "group": "Western",
+      "region": "Europe"
+    },
+    {
+      "city": "Malmo",
+      "country": "Sweden",
+      "country_code": "SE",
+      "group": "Western",
+      "region": "Europe"
+    },
+    {
+      "city": "Porto",
+      "country": "Portugal",
+      "country_code": "PT",
+      "group": "Western",
+      "region": "Europe"
+    },
+    {
+      "city": "Coimbra",
+      "country": "Portugal",
+      "country_code": "PT",
+      "group": "Western",
+      "region": "Europe"
+    },
+    {
+      "city": "Adelaide",
+      "country": "Australia",
+      "country_code": "AU",
+      "group": "Western",
+      "region": "Oceania"
+    },
+    {
+      "city": "Brisbane",
+      "country": "Australia",
+      "country_code": "AU",
+      "group": "Western",
+      "region": "Oceania"
+    },
+    {
+      "city": "Wellington",
+      "country": "New Zealand",
+      "country_code": "NZ",
+      "group": "Western",
+      "region": "Oceania"
+    },
+    {
+      "city": "Christchurch",
+      "country": "New Zealand",
+      "country_code": "NZ",
+      "group": "Western",
+      "region": "Oceania"
+    },
+    {
+      "city": "Accra",
+      "country": "Ghana",
+      "country_code": "GH",
+      "group": "Other",
+      "region": "Africa"
+    },
+    {
+      "city": "Kumasi",
+      "country": "Ghana",
+      "country_code": "GH",
+      "group": "Other",
+      "region": "Africa"
+    },
+    {
+      "city": "Mombasa",
+      "country": "Kenya",
+      "country_code": "KE",
+      "group": "Other",
+      "region": "Africa"
+    },
+    {
+      "city": "Kisumu",
+      "country": "Kenya",
+      "country_code": "KE",
+      "group": "Other",
+      "region": "Africa"
+    },
+    {
+      "city": "Alexandria",
+      "country": "Egypt",
+      "country_code": "EG",
+      "group": "Other",
+      "region": "Africa"
+    },
+    {
+      "city": "Giza",
+      "country": "Egypt",
+      "country_code": "EG",
+      "group": "Other",
+      "region": "Africa"
+    },
+    {
+      "city": "Cape Town",
+      "country": "South Africa",
+      "country_code": "ZA",
+      "group": "Other",
+      "region": "Africa"
+    },
+    {
+      "city": "Durban",
+      "country": "South Africa",
+      "country_code": "ZA",
+      "group": "Other",
+      "region": "Africa"
+    },
+    {
+      "city": "Chennai",
+      "country": "India",
+      "country_code": "IN",
+      "group": "Other",
+      "region": "Asia"
+    },
+    {
+      "city": "Kolkata",
+      "country": "India",
+      "country_code": "IN",
+      "group": "Other",
+      "region": "Asia"
+    },
+    {
+      "city": "Chengdu",
+      "country": "China",
+      "country_code": "CN",
+      "group": "Other",
+      "region": "Asia"
+    },
+    {
+      "city": "Wuhan",
+      "country": "China",
+      "country_code": "CN",
+      "group": "Other",
+      "region": "Asia"
+    },
+    {
+      "city": "Osaka",
+      "country": "Japan",
+      "country_code": "JP",
+      "group": "Other",
+      "region": "Asia"
+    },
+    {
+      "city": "Fukuoka",
+      "country": "Japan",
+      "country_code": "JP",
+      "group": "Other",
+      "region": "Asia"
+    },
+    {
+      "city": "Bandung",
+      "country": "Indonesia",
+      "country_code": "ID",
+      "group": "Other",
+      "region": "Asia"
+    },
+    {
+      "city": "Surabaya",
+      "country": "Indonesia",
+      "country_code": "ID",
+      "group": "Other",
+      "region": "Asia"
+    },
+    {
+      "city": "Recife",
+      "country": "Brazil",
+      "country_code": "BR",
+      "group": "Other",
+      "region": "Latin America"
+    },
+    {
+      "city": "Curitiba",
+      "country": "Brazil",
+      "country_code": "BR",
+      "group": "Other",
+      "region": "Latin America"
+    },
+    {
+      "city": "Guadalajara",
+      "country": "Mexico",
+      "country_code": "MX",
+      "group": "Other",
+      "region": "Latin America"
+    },
+    {
+      "city": "Monterrey",
+      "country": "Mexico",
+      "country_code": "MX",
+      "group": "Other",
+      "region": "Latin America"
+    },
+    {
+      "city": "Medellin",
+      "country": "Colombia",
+      "country_code": "CO",
+      "group": "Other",
+      "region": "Latin America"
+    },
+    {
+      "city": "Cali",
+      "country": "Colombia",
+      "country_code": "CO",
+      "group": "Other",
+      "region": "Latin America"
+    },
+    {
+      "city": "Cordoba",
+      "country": "Argentina",
+      "country_code": "AR",
+      "group": "Other",
+      "region": "Latin America"
+    },
+    {
+      "city": "Rosario",
+      "country": "Argentina",
+      "country_code": "AR",
+      "group": "Other",
+      "region": "Latin America"
+    }
+  ],
+  "western_country_codes": [
+    "AD",
+    "AT",
+    "AU",
+    "BE",
+    "CA",
+    "CH",
+    "DE",
+    "DK",
+    "ES",
+    "FI",
+    "FR",
+    "GB",
+    "GR",
+    "IE",
+    "IS",
+    "IT",
+    "LI",
+    "LU",
+    "MC",
+    "MT",
+    "NL",
+    "NO",
+    "NZ",
+    "PT",
+    "SE",
+    "SM",
+    "US",
+    "VA"
+  ],
+  "neighbors": 10,
+  "balance_replicates": 5,
+  "seed": 20261211,
+  "bootstrap_replicates": 2000,
+  "device": "mps",
+  "database": "data/processed/stations.duckdb",
+  "embedding_directory": "data/processed/embeddings",
+  "genre_vocabulary": "data/musicbrainz-genres.json",
+  "output_directory": "outputs/regional-audit-v1"
+}

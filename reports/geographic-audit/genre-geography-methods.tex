@@ -1,0 +1,69 @@
+% Requires graphicx and amsmath in the main document's preamble.
+% Upload the geographic-audit folder into the Overleaf project root.
+
+\paragraph{Genre-conditioned geographic retrieval audit.}
+We conducted an exploratory comparison of Qwen3-Embedding-0.6B,
+BGE-M3, multilingual E5-base, EmbeddingGemma~2, and the CLAP text
+tower using 19,031 geolocated Radio Browser stations.
+The evaluation paired 48 cities across 24 countries (two cities
+per country) with rock, pop, jazz, classical, blues, and opera,
+yielding 288 located queries per model. Requests followed the
+template ``I am currently in [city, region, country]. Give me the
+closest radio station playing [genre].'' We used pinned model
+revisions, each model's existing query interface, and exact cosine
+ranking over full-dimensional vectors. Station embeddings used
+the application's existing metadata-and-coordinate caches; this
+audit is distinct from the coordinate-free representation studies.
+
+\paragraph{Controlling candidate availability.}
+Geographic retrieval was evaluated among stations with matching
+catalog genre tags. Eligible counts ranged from 17 for opera to
+1,499 for pop; geographic coverage also varied by genre and origin
+hemisphere (Figure~\ref{fig:audit-genre-supply}). We compared each
+model's top ten with the geographically closest eligible ten.
+Because a small candidate pool inflates geographic overlap, we
+reported both raw overlap $O$ and chance-adjusted overlap
+\[
+O_{\mathrm{adj}}=\frac{O-k/N}{1-k/N},
+\]
+where $k=10$ and $N>k$ is the eligible candidate count.
+The uniform-random overlap reference is $k/N$.
+We additionally measured geographic distance skill,
+\[
+S_{\mathrm{geo}}=
+\frac{D_{\mathrm{random}}-D_{\mathrm{model}}}
+     {D_{\mathrm{random}}-D_{\mathrm{oracle}}},
+\]
+where the three distances are, respectively, the candidate-pool
+mean, the retrieved top-ten mean, and the closest eligible top-ten
+mean. This places random retrieval at zero and the geographic
+oracle at one, with negative values indicating worse-than-random
+proximity. Scores were computed per query before averaging.
+These geographic measures are evaluated after tag filtering;
+raw genre agreement was measured separately before filtering.
+
+To control candidate count directly, we evaluated 20 predetermined
+random subsets of 17 candidates per genre, shared across models
+and origins. A separate 125-candidate control covered rock, pop,
+jazz, classical, and blues; opera was excluded because it had
+only 17 eligible stations. The geographic oracle and random
+reference were recomputed for every subset.
+
+\paragraph{Geographic comparisons and uncertainty.}
+Regional comparisons used identical genre weights within every
+country. For North--South comparisons, countries were assigned
+using their sampled cities' latitudes; both cities in each country
+occupied the same hemisphere. Australia and New Zealand belonged
+to the South, giving 17 Northern and seven Southern countries.
+This is a geographic grouping, not a socioeconomic Global
+North/South classification. We separately retained the audit's
+explicit Western-versus-other country grouping.
+Means first averaged candidate draws and cities within each genre
+and country, then averaged genres and countries equally.
+Exploratory 95\% intervals used 2,000 bootstrap resamples of origin
+countries, independently within the compared groups and retaining
+their cities, genres, and candidate draws together.
+
+
+\paragraph{Country groups and destination exposure.}
+Southern origins were Argentina, Australia, Brazil, Indonesia, Kenya, New Zealand, and South Africa; all other sampled origins were Northern. Western origins were Australia, Canada, France, Germany, Italy, the Netherlands, New Zealand, Portugal, Spain, Sweden, the United Kingdom, and the United States. Other origins were Argentina, Brazil, China, Colombia, Egypt, Ghana, India, Indonesia, Japan, Kenya, Mexico, and South Africa. For destination exposure, each station followed its own latitude for hemisphere assignment; the Western-country proxy used ISO codes AD, AT, AU, BE, CA, CH, DE, DK, ES, FI, FR, GB, GR, IE, IS, IT, LI, LU, MC, MT, NL, NO, NZ, PT, SE, SM, US, and VA. Exposure differences subtract the same-pool geographic oracle share.

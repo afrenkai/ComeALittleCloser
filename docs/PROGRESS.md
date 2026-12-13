@@ -1,5 +1,43 @@
 # Progress report — 2026-11-06
 
+## Local continuation — 2026-12-12
+
+The three-model layer analysis is now complete: 268 frozen cells, using a
+separate 6,000-place cohort of stable ordinary settlements with 501–999
+residents for tuning/audit, and the existing larger-city features for training
+only. Its freshness relies on the GeoNames population/status/modification-date
+contract and reference exclusions; historical cluster split manifests were
+unavailable for a direct join. The new-place audit covers 3,489 eligible places
+in 112 blocks; the spatially blocked audit covers 593 in 20 blocks.
+
+There is no corrected peak-to-final decline in any of the 24 primary
+comparisons, so this study does not identify a reliable geographic-loss layer.
+City-country final cosine neighbors are approximately 4.0%, 4.1% and 4.6%
+closer than random same-country candidates for Qwen/E5/BGE respectively;
+country-residual probes stay near the centroid/shuffled-label baselines.
+These small-place transfer results do not establish information preservation
+or absence, and do not replace the historical larger-model findings below.
+
+Report: [local-depth-analysis.html](../reports/local-depth-analysis.html), with
+six embedded figures and PDF/SVG/PNG exports. Protocol/runs:
+[LOCAL_DEPTH_RUNS.md](../experiments/LOCAL_DEPTH_RUNS.md). Pause/resume:
+[LOCAL_DEPTH.md](LOCAL_DEPTH.md). Larger models/base pairs remain deferred.
+
+The MPS engineering pilot and the subsequent native feature-acquisition stage
+are complete for Qwen3-Embedding-0.6B, multilingual E5-base and BGE-M3. The
+models ran one at a time on the local Mac, using the same seeded sample of
+10,000 current GeoNames places in two text forms (20,000 rows per model).
+All layer outputs, including the input layer, are stored in resumable,
+checksum-verified chunks under `outputs/local-layers-v1/` (~2.43 GiB total).
+Native pooling is last token / attention-mask mean / CLS respectively.
+
+Pause/resume and one-model exclusion were exercised successfully. Commands
+and provenance are in [LOCAL_LAYERS.md](LOCAL_LAYERS.md); exact runs and counts
+are in [LOCAL_LAYERS_RUNS.md](../experiments/LOCAL_LAYERS_RUNS.md). Acquisition
+introduced no geographic scores; the subsequent analysis above uses those
+features for training with a separate fresh evaluation cohort. No historical
+final-mode experiment was rerun. The historical results below remain unchanged.
+
 A plain-language summary of where the project stands, for the team. Technical run logs live in [`experiments/LAYERS_RUNS.md`](../experiments/LAYERS_RUNS.md); this page explains what they mean.
 
 **Short version.** We built a pipeline that measures, layer by layer, how much geographic information is inside a language model, and ran it on 19 models. Larger decoder models know where a city lies *within its country*, not just which country it is in, and retrieval training (turning a base model into a search-embedding model) does **not** throw that information away. Encoder models (XLM-R, E5, BGE-M3, and the 3.5B XLM-R XL) show at most a small amount. On 2026-11-04 we ran the held-out **test** split once, on a list of layers and claims frozen beforehand; the main findings held (see "Test results" below).

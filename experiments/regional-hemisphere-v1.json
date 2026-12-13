@@ -1,0 +1,9 @@
+{
+  "status": "User-requested post hoc geographic North-South analysis of the existing exploratory audit; no new held-out claim",
+  "original_plan": "experiments/regional-audit-v1.json",
+  "origin_rule": "Assign each sampled country using the mean latitude of its two audit origins; require both cities to be in the same hemisphere. Applies only to the sampled origins, not all national territory.",
+  "destination_rule": "Use each station's catalog latitude to determine destination hemisphere, including for countries spanning the equator.",
+  "equator": "Latitude zero belongs to North.",
+  "hemisphere_interpretation": "Geographic hemispheres, with Australia and New Zealand in South. This is the user's requested geographic grouping, not a socioeconomic Global North/South taxonomy.",
+  "prompt": "located"
+}

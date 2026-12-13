@@ -131,7 +131,9 @@
         const genre = genreInput.value.trim();
         if (!genre) { showError("Enter a genre."); genreInput.focus(); return; }
         genreInput.value = genre;
-        query.value = `I am currently in ${name}. Give me the nearest radio station playing ${genre}.`;
+        const location = cityLocations[Number(matches.value)];
+        const originName = locationName(location);
+        query.value = `I am currently in ${originName}. Give me the closest radio station playing ${genre}.`;
         document.dispatchEvent(new CustomEvent("city-resolved", { detail: {
           latitude: Number(latitude.value),
           longitude: Number(longitude.value),

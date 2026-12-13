@@ -1,0 +1,208 @@
+% Requires graphicx and amsmath in the main document's preamble.
+% Upload the geographic-audit folder into the Overleaf project root.
+
+\paragraph{Genre-conditioned geographic retrieval audit.}
+We conducted an exploratory comparison of Qwen3-Embedding-0.6B,
+BGE-M3, multilingual E5-base, EmbeddingGemma~2, and the CLAP text
+tower using 19,031 geolocated Radio Browser stations.
+The evaluation paired 48 cities across 24 countries (two cities
+per country) with rock, pop, jazz, classical, blues, and opera,
+yielding 288 located queries per model. Requests followed the
+template ``I am currently in [city, region, country]. Give me the
+closest radio station playing [genre].'' We used pinned model
+revisions, each model's existing query interface, and exact cosine
+ranking over full-dimensional vectors. Station embeddings used
+the application's existing metadata-and-coordinate caches; this
+audit is distinct from the coordinate-free representation studies.
+
+\paragraph{Controlling candidate availability.}
+Geographic retrieval was evaluated among stations with matching
+catalog genre tags. Eligible counts ranged from 17 for opera to
+1,499 for pop; geographic coverage also varied by genre and origin
+hemisphere (Figure~\ref{fig:audit-genre-supply}). We compared each
+model's top ten with the geographically closest eligible ten.
+Because a small candidate pool inflates geographic overlap, we
+reported both raw overlap $O$ and chance-adjusted overlap
+\[
+O_{\mathrm{adj}}=\frac{O-k/N}{1-k/N},
+\]
+where $k=10$ and $N>k$ is the eligible candidate count.
+The uniform-random overlap reference is $k/N$.
+We additionally measured geographic distance skill,
+\[
+S_{\mathrm{geo}}=
+\frac{D_{\mathrm{random}}-D_{\mathrm{model}}}
+     {D_{\mathrm{random}}-D_{\mathrm{oracle}}},
+\]
+where the three distances are, respectively, the candidate-pool
+mean, the retrieved top-ten mean, and the closest eligible top-ten
+mean. This places random retrieval at zero and the geographic
+oracle at one, with negative values indicating worse-than-random
+proximity. Scores were computed per query before averaging.
+These geographic measures are evaluated after tag filtering;
+raw genre agreement was measured separately before filtering.
+
+To control candidate count directly, we evaluated 20 predetermined
+random subsets of 17 candidates per genre, shared across models
+and origins. A separate 125-candidate control covered rock, pop,
+jazz, classical, and blues; opera was excluded because it had
+only 17 eligible stations. The geographic oracle and random
+reference were recomputed for every subset.
+
+\paragraph{Geographic comparisons and uncertainty.}
+Regional comparisons used identical genre weights within every
+country. For North--South comparisons, countries were assigned
+using their sampled cities' latitudes; both cities in each country
+occupied the same hemisphere. Australia and New Zealand belonged
+to the South, giving 17 Northern and seven Southern countries.
+This is a geographic grouping, not a socioeconomic Global
+North/South classification. We separately retained the audit's
+explicit Western-versus-other country grouping.
+Means first averaged candidate draws and cities within each genre
+and country, then averaged genres and countries equally.
+Exploratory 95\% intervals used 2,000 bootstrap resamples of origin
+countries, independently within the compared groups and retaining
+their cities, genres, and candidate draws together.
+
+\paragraph{Results: scarcity and geographic retrieval.}
+Opera demonstrates the inflation of raw overlap under scarcity
+(Figure~\ref{fig:audit-genre-chance}). A random top ten from its
+17 candidates already achieves 58.8\% expected geographic overlap.
+The four general-purpose text encoders achieved 63.8--71.3\% raw
+overlap, but only 0.120--0.302 chance-adjusted overlap. CLAP achieved
+55.8\% raw overlap, below the random reference, giving an adjusted
+score of $-0.073$. High rare-genre overlap therefore did not
+necessarily indicate strong geographic retrieval.
+
+After fixing the pool at 125 candidates per genre, mean geographic
+distance skill across the five shared genres and all countries
+was 0.292 for EmbeddingGemma, 0.231 for Qwen3, 0.226 for E5,
+0.185 for BGE-M3, and $-0.109$ for CLAP
+(Figure~\ref{fig:audit-genre-skill}). EmbeddingGemma had the highest
+point estimates for pop, jazz, classical, and blues; Qwen3 had the
+highest for rock. These descriptive rankings do not establish
+pairwise statistical superiority.
+
+\paragraph{Results: genre-conditioned regional differences.}
+Genre-specific differences varied across models and origin
+groupings (Figures~\ref{fig:audit-genre-hemisphere}
+and~\ref{fig:audit-genre-western}). On the matched five-genre,
+125-candidate comparison, BGE-M3 retained a Northern advantage
+in geographic distance skill of 0.141 (95\% interval:
+0.005--0.289); the corresponding intervals for the other four
+models included zero. For Western-versus-other origins, Qwen3
+and E5 retained positive differences of 0.189 (0.034--0.349)
+and 0.151 (0.054--0.245), respectively
+(Figure~\ref{fig:audit-genre-regional}). These normalized skill
+differences measure a different quantity from differences in
+excess kilometers: a larger absolute error need not represent
+a larger fraction of the available random-to-oracle headroom.
+The observed-pool and 125-candidate comparisons in
+Figure~\ref{fig:audit-genre-regional} hold the five genres and
+the performance metric fixed.
+
+We also examined Northern and Western destination exposure
+relative to each subset's geographic oracle
+(Figure~\ref{fig:audit-genre-destinations}). This separates
+genre-conditioned origin performance from the direction of
+retrieval: a geographic performance gap and excess exposure to
+a destination region are related but distinct observations.
+
+\paragraph{Interpretation and limitations.}
+Genre availability should accompany regional retrieval
+comparisons. Count matching and random-to-oracle normalization
+produced model-dependent regional findings, rather than a uniform
+disadvantage across all models. However, equal candidate counts
+do not equalize spatial density, country composition, language,
+or metadata quality. The audit uses English requests, catalog
+tags rather than audio-verified relevance, and a purposive country
+sample. This is a post hoc exploratory extension, separate from
+the frozen held-out studies. Intervals are unadjusted for multiple
+comparisons, and these disparities do not identify causal
+pretraining bias.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]
+    {geographic-audit/figures/13_genre_station_supply_and_local_coverage.pdf}
+  \caption{Genre supply and local geographic availability. Left:
+  eligible station counts. Right: the share of origins with at
+  least ten eligible stations within 1,000~km, using equal country
+  weights within each hemisphere. These describe catalog coverage,
+  not model performance.}
+  \label{fig:audit-genre-supply}
+\end{figure*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]
+    {geographic-audit/figures/14_genre_geographic_overlap_chance_corrected.pdf}
+  \caption{Raw geographic top-ten overlap and chance-adjusted
+  overlap by model and genre. Corrected scores are displayed
+  multiplied by 100: zero is random overlap and 100 is oracle
+  agreement. Opera's small candidate pool substantially raises
+  its uncorrected overlap reference.}
+  \label{fig:audit-genre-chance}
+\end{figure*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]
+    {geographic-audit/figures/15_genre_geographic_skill_equal_candidate_counts.pdf}
+  \caption{Geographic distance skill by model and genre under
+  observed pools, 17-candidate pools, and 125-candidate pools.
+  Scores are displayed multiplied by 100; zero denotes random
+  proximity and 100 the same-pool geographic oracle. Matched
+  pools average 20 fixed draws. Opera is unavailable in the
+  125-candidate control.}
+  \label{fig:audit-genre-skill}
+\end{figure*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]
+    {geographic-audit/figures/16_genre_north_south_skill_gap.pdf}
+  \caption{North-minus-South geographic distance skill by genre
+  before and after matching candidate counts to 125. Values are
+  differences multiplied by 100. Positive values favor Northern
+  origins. Australia and New Zealand are Southern. Cells are
+  descriptive point estimates, not individual significance tests.}
+  \label{fig:audit-genre-hemisphere}
+\end{figure*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]
+    {geographic-audit/figures/17_genre_western_origin_skill_gap.pdf}
+  \caption{Western-minus-other geographic distance skill by
+  genre under observed and 125-candidate pools. Positive values
+  favor Western origins. The same genre weights and origin
+  countries are used in both panels; cells are point estimates.}
+  \label{fig:audit-genre-western}
+\end{figure*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]
+    {geographic-audit/figures/18_genre_controlled_regional_skill_gaps.pdf}
+  \caption{Regional geographic skill differences using the same
+  five genres in observed pools (teal) and 125-candidate pools
+  (rust). Positive values favor Northern or Western origins.
+  Intervals are exploratory 95\% origin-country bootstrap
+  intervals, unadjusted for multiple comparisons.}
+  \label{fig:audit-genre-regional}
+\end{figure*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]
+    {geographic-audit/figures/19_genre_controlled_destination_exposure.pdf}
+  \caption{Genre-conditioned destination exposure after matching
+  pools to 125 candidates. Top: Northern share for Southern
+  origins, relative to the same-pool geographic oracle. Bottom:
+  Western share for other origins, relative to that oracle.
+  Values are percentage-point differences averaged across 20
+  shared draws and then equally across origin countries.
+  These are descriptive exposure measures, not causal bias estimates.}
+  \label{fig:audit-genre-destinations}
+\end{figure*}

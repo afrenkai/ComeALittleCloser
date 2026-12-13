@@ -2,3 +2,5 @@ import ComeCloser.Geometry
 import ComeCloser.Objectives
 import ComeCloser.Projection
 import ComeCloser.LocationExperiment
+import ComeCloser.GenreControls
+import ComeCloser.LayerDepth

@@ -1,0 +1,13 @@
+{
+  "status": "User-requested exploratory extension: genre scarcity controls augment geographic origin comparisons; fixed before new opera/blues inference; no held-out claims",
+  "original_plan": "experiments/regional-audit-v1.json",
+  "genres": ["rock", "pop", "jazz", "classical", "blues", "opera"],
+  "common_genres": ["rock", "pop", "jazz", "classical", "blues"],
+  "matched_count": 17,
+  "common_count": 125,
+  "replicates": 20,
+  "seed": 20261212,
+  "local_radius_km": 1000.0,
+  "device": "mps",
+  "output_directory": "outputs/regional-genre-v1"
+}

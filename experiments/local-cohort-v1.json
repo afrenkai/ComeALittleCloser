@@ -1,0 +1,19 @@
+{
+  "archive": "data/raw/local-fresh-v1/cities500.zip",
+  "country_info": "data/raw/local-layers-v1/countryInfo.txt",
+  "references": ["data/raw/local-fresh-v1/cities1000.zip", "data/raw/local-fresh-v1/cities5000.zip", "data/raw/local-layers-v1/cities15000.zip"],
+  "training_sample": "outputs/local-layers-v1/places.json",
+  "source_sha256": {
+    "data/raw/local-fresh-v1/cities500.zip": "c23400cdb2ef881ab50db8b5fc05882f5df8c9fffc7898a7a604a09df957a80f",
+    "data/raw/local-fresh-v1/cities1000.zip": "8145ab65fd9f63035857cfb7e0b4085981ba88cd4cddaf51bb0bd3a1e18e642e",
+    "data/raw/local-fresh-v1/cities5000.zip": "854ad13bca96bf31b6a8664609e0377a98c85e644b42c4d963771a07599e6bdb",
+    "data/raw/local-layers-v1/cities15000.zip": "bbd1ce7d95df61a4e08dfeb1c17c5f52801639831f2e3f62e0c5885f565782a3",
+    "data/raw/local-layers-v1/countryInfo.txt": "79f8f59ea01cbb40438bf1856dd6c2ff201f03f8fc72d0530b2646aaf603ef04",
+    "data/raw/local-fresh-v1/readme.txt": "b1957379b6c1242c700c98ac9a8aa0a09f56c3c0a50ee72175527005f48ef2c5"
+  },
+  "minimum_population": 501, "maximum_population": 1000,
+  "latest_modification": "2026-10-31", "feature_class": "P", "feature_code": "PPL",
+  "sample_size": 6000, "seed": 20261213,
+  "output_directory": "outputs/local-fresh-v1",
+  "extraction_plan": "experiments/local-fresh-extract-v1.json"
+}
